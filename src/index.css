@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+@theme {
+  /* ========================================
+     PROFESSIONAL COLOR SYSTEM
+     ======================================== */
+
+  /* Primary Brand Color - Violet (main accent) */
+  --color-primary: #6633ff;
+  --color-primary-light: #8055ff;
+  --color-primary-dark: #5020dd;
+
+  /* Secondary Accent - Cyan (highlights, links) */
+  --color-accent: #00c2e0;
+  --color-accent-light: #22d3ee;
+
+  /* Semantic Colors */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+
+  /* Background Layers (darkest to lightest) */
+  --color-bg-base: #030303;
+  --color-bg-surface: #0a0a0a;
+  --color-bg-elevated: #111111;
+  --color-bg-card: #141414;
+
+  /* Text Colors */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #a1a1aa;
+  --color-text-muted: #71717a;
+
+  /* Border Colors */
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-light: rgba(255, 255, 255, 0.12);
+
+  /* Legacy brand colors (use sparingly for brand gradient only) */
+  --color-brand-violet: #6633ff;
+  --color-brand-blue: #00d5ff;
+  --color-brand-green: #19ff94;
+  --color-brand-yellow: #ffea00;
+  --color-brand-tangerine: #ff8800;
+  --color-brand-red: #ff1919;
+
+  /* Brand gradient (use only for hero text accent) */
+  --background-image-brand-spectrum: linear-gradient(
+    90deg,
+    var(--color-brand-violet),
+    var(--color-brand-blue),
+    var(--color-brand-green),
+    var(--color-brand-yellow),
+    var(--color-brand-tangerine),
+    var(--color-brand-red)
+  );
+
+  /* Animations */
+  --animate-fade-in: fade-in 0.5s ease-out forwards;
+  --animate-fade-in-up: fade-in-up 0.6s ease-out forwards;
+}
+
+/* ========================================
+   KEYFRAMES
+   ======================================== */
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes progress-bar {
+  0% { width: 0%; }
+  100% { width: 72%; }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* ========================================
+   BASE STYLES
+   ======================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap");
+
+:root {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  color: #a1a1aa;
+  background-color: #030303;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #030303;
+}
+
+/* ========================================
+   TYPOGRAPHY
+   ======================================== */
+
+.font-serif {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+
+/* Brand gradient text - use sparingly (hero only) */
+.brand-gradient-text {
+  background: linear-gradient(
+    90deg,
+    #6633ff,
+    #00d5ff,
+    #19ff94,
+    #ffea00,
+    #ff8800,
+    #ff1919
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ========================================
+   BACKGROUNDS
+   ======================================== */
+
+/* Subtle ambient glow - single color, professional */
+.ambient-glow {
+  background: radial-gradient(
+    ellipse 80% 50% at 50% 0%,
+    rgba(102, 51, 255, 0.12),
+    transparent 60%
+  );
+}
+
+/* ========================================
+   COMPONENTS
+   ======================================== */
+
+/* Navbar glass effect */
+.navbar-glass {
+  background: rgba(10, 10, 10, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Card styles */
+.card {
+  background: #0a0a0a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.card-elevated {
+  background: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+}
+
+/* ========================================
+   ANIMATION UTILITIES
+   ======================================== */
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-progress-bar {
+  animation: progress-bar 1.5s ease-out forwards;
+  animation-delay: 0.5s;
+  width: 0%;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+.delay-100 {
+  animation-delay: 0.1s;
+  opacity: 0;
+}
+
+.delay-200 {
+  animation-delay: 0.2s;
+  opacity: 0;
+}
+
+.delay-300 {
+  animation-delay: 0.3s;
+  opacity: 0;
+}
+
+/* ========================================
+   INTERACTIVE STATES
+   ======================================== */
+
+::selection {
+  background-color: #6633ff;
+  color: white;
+}
+
+a {
+  text-decoration: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #6633ff;
+  outline-offset: 2px;
+}
+
+/* Answer option hover */
+.answer-option {
+  transition: all 0.2s ease;
+}
+
+.answer-option:hover {
+  transform: translateX(4px);
+  border-color: rgba(102, 51, 255, 0.3);
+}
+
+/* ========================================
+   SCROLLBAR
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a3a;
+}

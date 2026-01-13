@@ -1,0 +1,28 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="prismGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff1919"/>
+      <stop offset="50%" style="stop-color:#ff8800"/>
+      <stop offset="100%" style="stop-color:#ffea00"/>
+    </linearGradient>
+    <linearGradient id="prismGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#00d5ff"/>
+      <stop offset="50%" style="stop-color:#19ff94"/>
+      <stop offset="100%" style="stop-color:#ffea00"/>
+    </linearGradient>
+    <linearGradient id="prismGrad3" x1="100%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" style="stop-color:#6633ff"/>
+      <stop offset="100%" style="stop-color:#00d5ff"/>
+    </linearGradient>
+  </defs>
+  <!-- Left ray - Red/Orange/Yellow -->
+  <polygon points="50,10 20,90 35,90" fill="url(#prismGrad1)"/>
+  <!-- Center-left ray -->
+  <polygon points="50,10 35,90 45,90" fill="url(#prismGrad2)"/>
+  <!-- Center ray - Cyan/Green -->
+  <polygon points="50,10 45,90 55,90" fill="#19ff94"/>
+  <!-- Center-right ray -->
+  <polygon points="50,10 55,90 65,90" fill="url(#prismGrad2)"/>
+  <!-- Right ray - Blue/Violet -->
+  <polygon points="50,10 65,90 80,90" fill="url(#prismGrad3)"/>
+</svg>
