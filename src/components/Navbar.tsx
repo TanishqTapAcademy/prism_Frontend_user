@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { useState } from 'react'
 import PrismLogo from '../assets/prism-logo.svg'
@@ -14,6 +14,10 @@ const navLinks: NavLink[] = [
 
 export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const location = useLocation()
+  
+  // Hide login button on auth pages
+  const isAuthPage = location.pathname === '/login' || location.pathname === '/signup'
 
   return (
     <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-2xl">
@@ -43,32 +47,34 @@ export function Navbar() {
           ))}
         </div>
 
-        {/* CTA Button */}
-        <div className="flex items-center gap-3">
-          <Link
-            to="/login"
-            className="hidden md:inline-flex px-5 py-2 rounded-full text-sm font-semibold bg-[#6633ff] text-white hover:bg-[#5525dd] transition-colors duration-200"
-          >
-            Login
-          </Link>
+        {/* CTA Button - Hidden on auth pages */}
+        {!isAuthPage && (
+          <div className="flex items-center gap-3">
+            <Link
+              to="/login"
+              className="hidden md:inline-flex px-5 py-2 rounded-full text-sm font-semibold bg-[#6633ff] text-white hover:bg-[#5525dd] transition-colors duration-200"
+            >
+              Login
+            </Link>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            className="md:hidden p-2 text-zinc-400 hover:text-white transition-colors"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? (
-              <X className="w-5 h-5" />
-            ) : (
-              <Menu className="w-5 h-5" />
-            )}
-          </button>
-        </div>
+            {/* Mobile Menu Toggle */}
+            <button
+              className="md:hidden p-2 text-zinc-400 hover:text-white transition-colors"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label="Toggle menu"
+            >
+              {isMobileMenuOpen ? (
+                <X className="w-5 h-5" />
+              ) : (
+                <Menu className="w-5 h-5" />
+              )}
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Mobile Menu */}
-      {isMobileMenuOpen && (
+      {isMobileMenuOpen && !isAuthPage && (
         <div className="md:hidden mt-3 navbar-glass rounded-2xl p-4 animate-fade-in">
           <div className="flex flex-col gap-3">
             {navLinks.map((link) => (

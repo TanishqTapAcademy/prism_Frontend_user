@@ -1,7 +1,20 @@
 import { Sparkles } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 
 export function HeroSection() {
+  const navigate = useNavigate()
+
+  const handleGetStarted = () => {
+    const isLoggedIn = localStorage.getItem('isLoggedIn')
+    if (isLoggedIn === 'true') {
+      // User is logged in, go to dashboard/get-started
+      navigate('/get-started')
+    } else {
+      // User is not logged in, redirect to login
+      navigate('/login')
+    }
+  }
+
   return (
     <section className="relative min-h-screen w-full overflow-hidden bg-[#030303]">
       {/* Background Gradient Segments */}
@@ -48,12 +61,12 @@ export function HeroSection() {
 
         {/* CTA Button */}
         <div className="flex items-center gap-4 mb-16 animate-fade-in-up delay-200">
-          <Link
-            to="/get-started"
+          <button
+            onClick={handleGetStarted}
             className="px-10 py-4 rounded-full font-semibold text-lg bg-[#6633ff] text-white hover:bg-[#5525dd] shadow-xl shadow-[#6633ff]/30 hover:shadow-[#6633ff]/50 hover:-translate-y-1 transition-all duration-300"
           >
             Get Started Free
-          </Link>
+          </button>
         </div>
 
 
