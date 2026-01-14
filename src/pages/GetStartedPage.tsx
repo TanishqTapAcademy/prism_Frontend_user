@@ -327,10 +327,7 @@ export function GetStartedPage() {
                             </div>
                             
                             <button
-                              onClick={() => {
-                                // TODO: Navigate to learning path
-                                console.log('Proceed to learning path')
-                              }}
+                              onClick={() => navigate('/processing')}
                               className="w-full bg-gradient-to-r from-[#6633ff] to-[#5020dd] hover:from-[#7744ff] hover:to-[#6633ff] text-white rounded-xl px-6 py-3 transition-all duration-300 hover:shadow-lg hover:shadow-[#6633ff]/30 flex items-center justify-center gap-2 font-medium"
                             >
                               Proceed to Learning Path

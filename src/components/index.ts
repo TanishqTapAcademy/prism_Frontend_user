@@ -1,2 +1,5 @@
 export { Navbar } from './Navbar'
 export { HeroSection } from './HeroSection'
+export { Structure3D } from './Structure3D'
+export { CourseCard } from './CourseCard'
+export { Platform3D, GemIcon } from './Platform3D'

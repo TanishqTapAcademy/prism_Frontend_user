@@ -88,8 +88,21 @@
   }
 }
 
+@keyframes progress {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
 .animate-shimmer {
   animation: shimmer 2s infinite;
+}
+
+.animate-progress {
+  animation: progress 3s ease-in-out;
 }
 
 @keyframes float {

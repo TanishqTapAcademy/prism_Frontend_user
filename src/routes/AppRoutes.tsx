@@ -7,6 +7,9 @@ import { SignupPage } from '../pages/SignupPage'
 import { GetStartedPage } from '../pages/GetStartedPage'
 import { ChatPage } from '../pages/ChatPage'
 import { QuestionnairePage } from '../pages/QuestionnairePage'
+import { ProcessingPage } from '../pages/ProcessingPage'
+import { DashboardPage } from '../pages/DashboardPage'
+import { LearningPathPage } from '../pages/LearningPathPage'
 
 export function AppRoutes() {
   return (
@@ -18,6 +21,9 @@ export function AppRoutes() {
       <Route path="/get-started" element={<GetStartedPage />} />
       <Route path="/chat" element={<ChatPage />} />
       <Route path="/questionnaire" element={<QuestionnairePage />} />
+      <Route path="/processing" element={<ProcessingPage />} />
+      <Route path="/dashboard" element={<DashboardPage />} />
+      <Route path="/learning-path" element={<LearningPathPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )

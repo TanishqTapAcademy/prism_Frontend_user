@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { ArrowRight, BookOpen, CheckCircle2 } from 'lucide-react'
 
 type QuestionType = 'text' | 'multipleChoice' | 'rating' | 'checkbox'
@@ -39,6 +40,7 @@ const questions: Question[] = [
 ]
 
 export function QuestionnairePage() {
+  const navigate = useNavigate()
   const [currentQuestion, setCurrentQuestion] = useState(0)
   const [answers, setAnswers] = useState<Record<number, string | string[]>>({})
   const [textInput, setTextInput] = useState('')
@@ -141,10 +143,7 @@ export function QuestionnairePage() {
               </div>
 
               <button
-                onClick={() => {
-                  // TODO: Navigate to learning path
-                  console.log('Proceed to learning path', answers)
-                }}
+                onClick={() => navigate('/processing')}
                 className="w-full bg-gradient-to-r from-[#00d5ff] to-[#0097b2] hover:from-[#22d3ee] hover:to-[#00d5ff] text-white rounded-xl px-8 py-4 transition-all duration-300 hover:shadow-lg hover:shadow-[#00d5ff]/30 flex items-center justify-center gap-2 font-semibold text-lg"
               >
                 Proceed to Learning Path
@@ -179,7 +178,7 @@ export function QuestionnairePage() {
         {/* Progress Bar */}
         <div className="max-w-3xl w-full mx-auto mb-12 animate-fade-in">
          
-          <div className="relative h-3 bg-[#0a0a0a] rounded-full overflow-hidden border border-white/[0.08] shadow-inner">
+         r <div className="relative h-3 bg-[#0a0a0a] rounded-full overflow-hidden border border-white/[0.08] shadow-inner">
             <div
               className="absolute inset-0 bg-gradient-to-r from-[#00d5ff] to-[#0097b2] transition-all duration-500 ease-out shadow-lg"
               style={{ width: `${progress}%` }}
