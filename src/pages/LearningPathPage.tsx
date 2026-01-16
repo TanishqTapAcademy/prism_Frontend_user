@@ -1,202 +1,145 @@
 import { useState, useEffect } from "react";
 import { Platform3D, GemIcon } from "../components/Platform3D";
+import { dsaCourse } from "../data/dsaCourse";
 
-interface Lesson {
+type PathItem = {
   id: string;
   title: string;
   locked: boolean;
   completed: boolean;
-}
+  isPhase: boolean;
+};
 
-interface LevelData {
-  id: string;
-  levelNumber: number;
-  title: string;
-  description: string;
-  icon: string;
-  lessons: Lesson[];
-  completedCount: number;
-}
-
-interface CourseData {
-  icon: string;
-  title: string;
-  description: string;
-  totalLessons: number;
-  totalExercises: number;
-  levels: LevelData[];
-}
+const getPhaseIcon = (phaseNumber: number) => {
+  switch (phaseNumber) {
+    case 0:
+      return "🧱";
+    case 1:
+      return "🧩";
+    case 2:
+      return "🪟";
+    case 3:
+      return "🔑";
+    case 4:
+      return "🔗";
+    case 5:
+      return "📚";
+    case 6:
+      return "🌀";
+    case 7:
+      return "🌳";
+    default:
+      return "📘";
+  }
+};
 
 export function LearningPathPage() {
   // Navigation state
-  const [currentView, setCurrentView] = useState<"course" | "level">("course");
-  const [selectedLevelId, setSelectedLevelId] = useState<string | null>(null);
-  const [selectedLesson, setSelectedLesson] = useState<string | null>(null);
+  const [currentView, setCurrentView] = useState<"course" | "phase">("course");
+  // Used for both:
+  // - course view: which phase is visually "highlighted" (selection ring)
+  // - phase view: which phase we're currently inside
+  const [selectedPhaseId, setSelectedPhaseId] = useState<string | null>(
+    dsaCourse.phases[0]?.id ?? null
+  );
+  const [selectedTopicId, setSelectedTopicId] = useState<string | null>(null);
 
   // Animation states
   const [isLoaded, setIsLoaded] = useState(false);
   const [visibleNodes, setVisibleNodes] = useState<string[]>([]);
   const [isTransitioning, setIsTransitioning] = useState(false);
 
-  // Course data with levels and their lessons
-  const courseData: CourseData = {
-    icon: "📐",
-    title: "Coordinate Plane",
-    description:
-      "Understand the coordinate plane to visualize the mathematical world.",
-    totalLessons: 28,
-    totalExercises: 308,
-    levels: [
-      {
-        id: "level-1",
-        levelNumber: 1,
-        title: "Points and Coordinates",
-        description: "Learn the basics of plotting points on a coordinate plane.",
-        icon: "📍",
-        completedCount: 3,
-        lessons: [
-          { id: "l1-coordinates", title: "Coordinates", locked: false, completed: true },
-          { id: "l1-coordinate-pairs", title: "Coordinate Pairs", locked: false, completed: true },
-          { id: "l1-axes", title: "Axes", locked: false, completed: true },
-          { id: "l1-xy-coordinates", title: "x and y Coordinates", locked: false, completed: false },
-          { id: "l1-plotting-points", title: "Plotting Points", locked: true, completed: false },
-        ],
-      },
-      {
-        id: "level-2",
-        levelNumber: 2,
-        title: "Lines and Slopes",
-        description: "Discover how lines work and calculate their slopes.",
-        icon: "📈",
-        completedCount: 0,
-        lessons: [
-          { id: "l2-intro-lines", title: "Introduction to Lines", locked: false, completed: false },
-          { id: "l2-slope-concept", title: "Slope Concept", locked: true, completed: false },
-          { id: "l2-rise-run", title: "Rise over Run", locked: true, completed: false },
-          { id: "l2-slope-formula", title: "Slope Formula", locked: true, completed: false },
-        ],
-      },
-      {
-        id: "level-3",
-        levelNumber: 3,
-        title: "Linear Equations",
-        description: "Master the art of writing and solving linear equations.",
-        icon: "✏️",
-        completedCount: 0,
-        lessons: [
-          { id: "l3-equation-form", title: "Equation Forms", locked: true, completed: false },
-          { id: "l3-slope-intercept", title: "Slope-Intercept Form", locked: true, completed: false },
-          { id: "l3-graphing", title: "Graphing Equations", locked: true, completed: false },
-        ],
-      },
-      {
-        id: "level-4",
-        levelNumber: 4,
-        title: "Quadrants",
-        description: "Explore all four quadrants of the coordinate plane.",
-        icon: "🔲",
-        completedCount: 0,
-        lessons: [
-          { id: "l4-quadrant-intro", title: "Introduction to Quadrants", locked: true, completed: false },
-          { id: "l4-signs", title: "Signs in Quadrants", locked: true, completed: false },
-          { id: "l4-practice", title: "Quadrant Practice", locked: true, completed: false },
-        ],
-      },
-      {
-        id: "level-5",
-        levelNumber: 5,
-        title: "Distance & Midpoint",
-        description: "Calculate distances and find midpoints between points.",
-        icon: "📏",
-        completedCount: 0,
-        lessons: [
-          { id: "l5-distance", title: "Distance Formula", locked: true, completed: false },
-          { id: "l5-midpoint", title: "Midpoint Formula", locked: true, completed: false },
-          { id: "l5-applications", title: "Real-world Applications", locked: true, completed: false },
-        ],
-      },
-    ],
-  };
+  const courseDescription =
+    "This is the finalized, locked syllabus order for the Data Structures & Algorithms course.";
+  const totalTopics = dsaCourse.phases.reduce((acc, p) => acc + p.topics.length, 0);
 
   // Get current card data
   const getCurrentCardData = () => {
     if (currentView === "course") {
       return {
-        icon: courseData.icon,
-        title: courseData.title,
-        description: courseData.description,
-        totalLessons: courseData.totalLessons,
-        totalExercises: courseData.totalExercises,
+        icon: "🧠",
+        title: dsaCourse.title,
+        description: courseDescription,
+        totalLessons: totalTopics,
+        totalExercises: totalTopics * 12,
       };
-    } else if (selectedLevelId) {
-      const level = courseData.levels.find((l) => l.id === selectedLevelId);
-      if (level) {
+    } else if (selectedPhaseId) {
+      const phase = dsaCourse.phases.find((p) => p.id === selectedPhaseId);
+      if (phase)
         return {
-          icon: level.icon,
-          title: level.title,
-          description: level.description,
-          totalLessons: level.lessons.length,
-          totalExercises: level.lessons.length * 12, // Approx exercises per lesson
+          icon: getPhaseIcon(phase.phaseNumber),
+          title: `Phase ${phase.phaseNumber}: ${phase.title}`,
+          description: "Select a topic to begin learning.",
+          totalLessons: phase.topics.length,
+          totalExercises: phase.topics.length * 12,
         };
-      }
     }
     return {
-      icon: courseData.icon,
-      title: courseData.title,
-      description: courseData.description,
-      totalLessons: courseData.totalLessons,
-      totalExercises: courseData.totalExercises,
+      icon: "🧠",
+      title: dsaCourse.title,
+      description: courseDescription,
+      totalLessons: totalTopics,
+      totalExercises: totalTopics * 12,
     };
   };
 
-  // Get current items to display (levels or lessons)
+  // Get current items to display (phases or topics)
   const getCurrentItems = () => {
     if (currentView === "course") {
-      return courseData.levels.map((level) => ({
-        id: level.id,
-        title: level.title,
-        locked: level.completedCount === 0 && level.id !== "level-1",
-        completed: level.completedCount > 0,
-        isLevel: true,
-      }));
-    } else if (selectedLevelId) {
-      const level = courseData.levels.find((l) => l.id === selectedLevelId);
-      if (level) {
-        return level.lessons.map((lesson) => ({
-          id: lesson.id,
-          title: lesson.title,
-          locked: lesson.locked,
-          completed: lesson.completed,
-          isLevel: false,
-        }));
-      }
+      return dsaCourse.phases.map(
+        (phase): PathItem => ({
+          id: phase.id,
+          title: `Phase ${phase.phaseNumber}: ${phase.title}`,
+          locked: false,
+          completed: false,
+          isPhase: true,
+        })
+      );
+    } else if (selectedPhaseId) {
+      const phase = dsaCourse.phases.find((p) => p.id === selectedPhaseId);
+      if (phase)
+        return phase.topics.map(
+          (topic): PathItem => ({
+            id: topic.id,
+            title: topic.title,
+            locked: false,
+            completed: false,
+            isPhase: false,
+          })
+        );
     }
     return [];
   };
 
-  // Get current level header data
-  const getCurrentLevelHeader = () => {
-    if (currentView === "level" && selectedLevelId) {
-      const level = courseData.levels.find((l) => l.id === selectedLevelId);
-      if (level) {
+  // Get current phase header data
+  const getCurrentPhaseHeader = () => {
+    if (currentView === "phase" && selectedPhaseId) {
+      const phase = dsaCourse.phases.find((p) => p.id === selectedPhaseId);
+      if (phase) {
         return {
-          levelNumber: level.levelNumber,
-          title: level.title,
+          phaseNumber: phase.phaseNumber,
+          title: phase.title,
         };
       }
     }
     return null;
   };
 
-  // Handle level click - drill down to lessons
-  const handleLevelClick = (levelId: string) => {
-    const level = courseData.levels.find((l) => l.id === levelId);
-    if (!level || isTransitioning) return;
-    
-    // Only allow clicking if level is unlocked (has progress or is first level)
-    if (level.completedCount === 0 && levelId !== "level-1") return;
+  // Ensure first element is always selected on mount
+  useEffect(() => {
+    if (currentView === "course" && !selectedPhaseId && dsaCourse.phases.length > 0) {
+      setSelectedPhaseId(dsaCourse.phases[0].id);
+    }
+  }, [currentView, selectedPhaseId]);
+
+  // Handle phase click - drill down to topics
+  const handlePhaseClick = (phaseId: string) => {
+    const phase = dsaCourse.phases.find((p) => p.id === phaseId);
+    if (!phase || isTransitioning) return;
 
     setIsTransitioning(true);
+    // Immediately reflect selection ring feedback in course view
+    setSelectedPhaseId(phaseId);
 
     // Animate out current nodes
     setTimeout(() => {
@@ -205,25 +148,19 @@ export function LearningPathPage() {
 
     // Change view and data
     setTimeout(() => {
-      setSelectedLevelId(levelId);
-      setCurrentView("level");
-      // Select first unlocked lesson
-      const firstUnlocked = level.lessons.find((l) => !l.locked);
-      if (firstUnlocked) {
-        setSelectedLesson(firstUnlocked.id);
-      }
+      setSelectedPhaseId(phaseId);
+      setCurrentView("phase");
+      // Select first topic by default - always ensure first is selected
+      setSelectedTopicId(phase.topics[0]?.id ?? null);
     }, 350);
 
     // Animate in new nodes
     setTimeout(() => {
-      const level = courseData.levels.find((l) => l.id === levelId);
-      if (level) {
-        level.lessons.forEach((lesson, index) => {
-          setTimeout(() => {
-            setVisibleNodes((prev) => [...prev, lesson.id]);
-          }, index * 100);
-        });
-      }
+      phase.topics.forEach((topic, index) => {
+        setTimeout(() => {
+          setVisibleNodes((prev) => [...prev, topic.id]);
+        }, index * 100);
+      });
     }, 450);
 
     // End transition
@@ -232,7 +169,7 @@ export function LearningPathPage() {
     }, 800);
   };
 
-  // Handle back button - go back to course level view
+  // Handle back button - go back to course phase view
   const handleBack = () => {
     if (currentView === "course" || isTransitioning) return;
 
@@ -245,16 +182,15 @@ export function LearningPathPage() {
 
     // Change view
     setTimeout(() => {
-      setSelectedLevelId(null);
-      setSelectedLesson(null);
+      setSelectedTopicId(null);
       setCurrentView("course");
     }, 350);
 
-    // Animate in level nodes
+    // Animate in phase nodes
     setTimeout(() => {
-      courseData.levels.forEach((level, index) => {
+      dsaCourse.phases.forEach((phase, index) => {
         setTimeout(() => {
-          setVisibleNodes((prev) => [...prev, level.id]);
+          setVisibleNodes((prev) => [...prev, phase.id]);
         }, index * 100);
       });
     }, 450);
@@ -271,9 +207,9 @@ export function LearningPathPage() {
 
     const nodeTimers: ReturnType<typeof setTimeout>[] = [];
 
-    courseData.levels.forEach((level, index) => {
+    dsaCourse.phases.forEach((phase, index) => {
       const timer = setTimeout(() => {
-        setVisibleNodes((prev) => [...prev, level.id]);
+        setVisibleNodes((prev) => [...prev, phase.id]);
       }, 200 + index * 120);
       nodeTimers.push(timer);
     });
@@ -285,14 +221,14 @@ export function LearningPathPage() {
 
   const currentCard = getCurrentCardData();
   const currentItems = getCurrentItems();
-  const levelHeader = getCurrentLevelHeader();
+  const phaseHeader = getCurrentPhaseHeader();
 
   // Get selected lesson data for bottom card
-  const selectedLessonData =
-    currentView === "level" && selectedLevelId && selectedLesson
-      ? courseData.levels
-          .find((l) => l.id === selectedLevelId)
-          ?.lessons.find((lesson) => lesson.id === selectedLesson)
+  const selectedTopicData =
+    currentView === "phase" && selectedPhaseId && selectedTopicId
+      ? dsaCourse.phases
+          .find((p) => p.id === selectedPhaseId)
+          ?.topics.find((topic) => topic.id === selectedTopicId)
       : null;
 
   return (
@@ -307,7 +243,7 @@ export function LearningPathPage() {
 
       {/* Main Content */}
       <div className="relative z-10 flex min-h-screen">
-        {/* Left Panel - Course/Level Info (Fixed) */}
+        {/* Left Panel - Course/Phase Info (Fixed) */}
         <div
           className="fixed top-0 left-0 w-[420px] h-screen p-10 z-20 overflow-y-auto transition-all duration-700"
           style={{
@@ -315,8 +251,8 @@ export function LearningPathPage() {
             transform: isLoaded ? "translateX(0)" : "translateX(-30px)",
           }}
         >
-          {/* Back Button (when in level view) */}
-          {currentView === "level" && (
+          {/* Back Button (when in phase view) */}
+          {currentView === "phase" && (
             <button
               onClick={handleBack}
               disabled={isTransitioning}
@@ -342,12 +278,13 @@ export function LearningPathPage() {
 
           {/* Card with slide animation */}
           <div
-            className="transition-all duration-300 ease-in-out"
+            className="transition-all duration-500"
             style={{
               opacity: isTransitioning ? 0 : 1,
               transform: isTransitioning
-                ? "translateX(-40px) scale(0.95)"
-                : "translateX(0) scale(1)",
+                ? "translateX(-30px) scale(0.96) rotate(-1deg)"
+                : "translateX(0) scale(1) rotate(0deg)",
+              transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
             }}
           >
             <div
@@ -380,12 +317,12 @@ export function LearningPathPage() {
                 </div>
 
                 {/* Title */}
-                <h1 className="text-2xl font-bold text-white mb-3">
+                <h1 className="text-3xl font-bold text-white mb-4 tracking-tight">
                   {currentCard.title}
                 </h1>
 
                 {/* Description */}
-                <p className="text-[15px] text-text-secondary leading-relaxed mb-6">
+                <p className="text-base text-text-secondary leading-relaxed mb-6">
                   {currentCard.description}
                 </p>
 
@@ -448,16 +385,16 @@ export function LearningPathPage() {
               Course
             </span>
             <span>→</span>
-            <span className={currentView === "level" ? "text-primary font-semibold" : ""}>
-              {currentView === "level" ? currentCard.title : "Level"}
+            <span className={currentView === "phase" ? "text-primary font-semibold" : ""}>
+              {currentView === "phase" ? currentCard.title : "Phase"}
             </span>
           </div>
         </div>
 
         {/* Right Panel - Learning Path (with left margin for fixed panel) */}
         <div className="flex-1 flex flex-col relative ml-[420px]">
-          {/* Level Header (only shown when inside a level) */}
-          {levelHeader && (
+          {/* Phase Header (only shown when inside a phase) */}
+          {phaseHeader && (
             <div
               className="p-10 pb-6 transition-all duration-700"
               style={{
@@ -466,18 +403,18 @@ export function LearningPathPage() {
               }}
             >
               <div
-                className="inline-block px-12 py-4 rounded-full border-2 border-primary"
+                className="inline-block px-14 py-5 rounded-full border-2 border-primary"
                 style={{
                   background:
                     "linear-gradient(145deg, rgba(20,20,20,0.95) 0%, rgba(10,10,10,0.95) 100%)",
-                  boxShadow: "0 4px 20px rgba(102,51,255,0.15)",
+                  boxShadow: "0 4px 24px rgba(102,51,255,0.2)",
                 }}
               >
-                <div className="text-xs font-semibold text-primary uppercase tracking-widest mb-1 text-center">
-                  Level {levelHeader.levelNumber}
+                <div className="text-sm font-semibold text-primary uppercase tracking-widest mb-1 text-center">
+                  Phase {phaseHeader.phaseNumber}
                 </div>
-                <div className="text-lg font-semibold text-white text-center">
-                  {levelHeader.title}
+                <div className="text-xl font-bold text-white text-center tracking-tight">
+                  {phaseHeader.title}
                 </div>
               </div>
             </div>
@@ -491,9 +428,9 @@ export function LearningPathPage() {
                 opacity: isTransitioning ? 0 : 1,
               }}
             >
-              <h2 className="text-xl font-semibold text-white">Select a Level</h2>
-              <p className="text-sm text-text-secondary mt-1">
-                Click on an unlocked level to view its lessons
+              <h2 className="text-2xl font-semibold text-white tracking-tight">Select a Phase</h2>
+              <p className="text-base text-text-secondary mt-2">
+                Click a phase to view its topics
               </p>
             </div>
           )}
@@ -504,73 +441,92 @@ export function LearningPathPage() {
             style={{ opacity: isTransitioning ? 0.3 : 1 }}
           >
             {/* Path Container */}
-            <div className="flex flex-col gap-12 pl-10 py-8">
+            <div className="flex flex-col gap-14 pl-10 py-8">
               {currentItems.map((item, index) => {
                 const isVisible = visibleNodes.includes(item.id);
-                const isClickable =
-                  currentView === "course"
-                    ? !item.locked || item.id === "level-1"
-                    : !item.locked;
+                const isClickable = !item.locked;
+                const isSelected =
+                  (currentView === "course" && selectedPhaseId === item.id) ||
+                  (currentView === "phase" && selectedTopicId === item.id);
 
                 const handleItemClick = () => {
                   if (currentView === "course" && isClickable) {
-                    handleLevelClick(item.id);
-                  } else if (currentView === "level" && !item.locked) {
-                    setSelectedLesson(item.id);
+                    handlePhaseClick(item.id);
+                  } else if (currentView === "phase" && !item.locked) {
+                    setSelectedTopicId(item.id);
                   }
                 };
 
                 return (
                   <div
                     key={item.id}
-                    className={`flex items-center gap-8 transition-all duration-500 ${
+                    className={`flex items-center gap-10 transition-all duration-600 ${
                       isClickable ? "cursor-pointer" : "cursor-default"
                     }`}
                     style={{
                       marginLeft: index % 2 === 0 ? "0px" : "80px",
                       opacity: isVisible ? 1 : 0,
                       transform: isVisible
-                        ? "translateY(0) scale(1)"
-                        : "translateY(30px) scale(0.8)",
+                        ? `translateY(0) scale(${isSelected ? 1.02 : 1})`
+                        : "translateY(25px) scale(0.85)",
+                      transitionTimingFunction: "cubic-bezier(0.34, 1.56, 0.64, 1)",
                     }}
                     onClick={isClickable ? handleItemClick : undefined}
                   >
                     <Platform3D
                       selected={
-                        currentView === "level"
-                          ? selectedLesson === item.id
-                          : false
+                        currentView === "course"
+                          ? selectedPhaseId === item.id
+                          : selectedTopicId === item.id
                       }
-                      locked={item.locked && item.id !== "level-1"}
+                      locked={item.locked}
                       completed={item.completed}
-                      size={item.locked && item.id !== "level-1" ? 100 : 130}
+                      size={item.locked ? 100 : 130}
                       onClick={handleItemClick}
                       icon={
-                        currentView === "level" &&
-                        selectedLesson === item.id &&
-                        !item.locked ? (
+                        (currentView === "course"
+                          ? selectedPhaseId === item.id && !item.locked
+                          : selectedTopicId === item.id && !item.locked) ? (
                           <GemIcon size={44} />
                         ) : null
                       }
                     />
                     <div className="flex flex-col" onClick={isClickable ? handleItemClick : undefined}>
                       <span
-                        className="text-base font-medium transition-colors duration-300"
+                        className="text-lg font-semibold transition-all duration-300"
                         style={{
                           color:
-                            item.locked && item.id !== "level-1"
+                            item.locked
                               ? "#52525b"
-                              : currentView === "level" && selectedLesson === item.id
+                              : (currentView === "course" && selectedPhaseId === item.id) ||
+                                (currentView === "phase" && selectedTopicId === item.id)
                               ? "#ffffff"
                               : item.completed
                               ? "#a78bfa"
-                              : "#a1a1aa",
+                              : "#9ca3af",
+                          textShadow:
+                            (currentView === "course" && selectedPhaseId === item.id) ||
+                            (currentView === "phase" && selectedTopicId === item.id)
+                              ? "0 0 20px rgba(102, 51, 255, 0.3)"
+                              : "none",
                         }}
                       >
                         {item.title}
                       </span>
-                      {currentView === "course" && item.completed && (
-                        <span className="text-xs text-primary mt-0.5">
+                      {currentView === "course" && selectedPhaseId === item.id && (
+                        <span className="text-sm text-primary mt-1.5 font-medium flex items-center gap-1">
+                          {index === 0 && <span className="text-xs bg-primary/20 px-2 py-0.5 rounded-full mr-1">Start Here</span>}
+                          Click to explore →
+                        </span>
+                      )}
+                      {currentView === "phase" && selectedTopicId === item.id && (
+                        <span className="text-sm text-primary mt-1.5 font-medium flex items-center gap-1">
+                          {index === 0 && <span className="text-xs bg-primary/20 px-2 py-0.5 rounded-full mr-1">First Topic</span>}
+                          Selected
+                        </span>
+                      )}
+                      {currentView === "course" && item.completed && selectedPhaseId !== item.id && (
+                        <span className="text-sm text-primary mt-1">
                           In Progress
                         </span>
                       )}
@@ -581,52 +537,52 @@ export function LearningPathPage() {
             </div>
           </div>
 
-          {/* Bottom Action Card - only show when in level view with a selected lesson */}
-          {selectedLessonData && !selectedLessonData.locked && (
+          {/* Bottom Action Card - only show when in phase view with a selected topic */}
+          {selectedTopicData && (
             <div
               className="fixed bottom-8 left-1/2 transform -translate-x-1/4 z-50 transition-all duration-500"
               style={{
                 opacity: isTransitioning ? 0 : 1,
                 transform: isTransitioning
-                  ? "translateX(-25%) translateY(30px)"
-                  : "translateX(-25%) translateY(0)",
+                  ? "translateX(-25%) translateY(30px) scale(0.95)"
+                  : "translateX(-25%) translateY(0) scale(1)",
               }}
             >
               <div
                 className="relative overflow-hidden rounded-2xl p-px"
                 style={{
                   background:
-                    "linear-gradient(135deg, rgba(102,51,255,0.4) 0%, rgba(102,51,255,0.1) 50%, rgba(255,255,255,0.08) 100%)",
+                    "linear-gradient(135deg, rgba(102,51,255,0.5) 0%, rgba(102,51,255,0.15) 50%, rgba(255,255,255,0.1) 100%)",
                 }}
               >
                 <div
-                  className="rounded-2xl px-10 py-6 min-w-[320px] text-center"
+                  className="rounded-2xl px-12 py-7 min-w-[360px] text-center backdrop-blur-sm"
                   style={{
                     background:
                       "linear-gradient(145deg, rgba(20,20,20,0.98) 0%, rgba(10,10,10,0.98) 100%)",
-                    boxShadow: "0 8px 40px rgba(0,0,0,0.4)",
+                    boxShadow: "0 12px 48px rgba(0,0,0,0.5)",
                   }}
                 >
-                  <h3 className="text-lg font-semibold text-white mb-4">
-                    {selectedLessonData.title}
+                  <h3 className="text-xl font-bold text-white mb-5 tracking-tight">
+                    {selectedTopicData.title}
                   </h3>
                   <button
-                    className="w-full py-3.5 px-8 rounded-full text-base font-semibold text-white transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+                    className="w-full py-4 px-8 rounded-full text-lg font-semibold text-white transition-all duration-250 hover:scale-[1.03] active:scale-[0.97]"
                     style={{
                       background:
                         "linear-gradient(135deg, #6633ff 0%, #5020dd 100%)",
-                      boxShadow: "0 4px 20px rgba(102,51,255,0.3)",
+                      boxShadow: "0 4px 24px rgba(102,51,255,0.35)",
                     }}
                     onMouseEnter={(e) => {
                       e.currentTarget.style.boxShadow =
-                        "0 6px 25px rgba(102,51,255,0.4)";
+                        "0 8px 32px rgba(102,51,255,0.5)";
                     }}
                     onMouseLeave={(e) => {
                       e.currentTarget.style.boxShadow =
-                        "0 4px 20px rgba(102,51,255,0.3)";
+                        "0 4px 24px rgba(102,51,255,0.35)";
                     }}
                   >
-                    {selectedLessonData.completed ? "Continue" : "Start"}
+                    Start Learning
                   </button>
                 </div>
               </div>

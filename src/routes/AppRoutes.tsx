@@ -23,6 +23,7 @@ export function AppRoutes() {
       <Route path="/questionnaire" element={<QuestionnairePage />} />
       <Route path="/processing" element={<ProcessingPage />} />
       <Route path="/dashboard" element={<DashboardPage />} />
+      <Route path="/learnign-path" element={<Navigate to="/learning-path" replace />} />
       <Route path="/learning-path" element={<LearningPathPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

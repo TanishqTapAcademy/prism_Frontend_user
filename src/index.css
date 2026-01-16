@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap");
 
 @theme {
   /* ========================================
@@ -110,9 +109,25 @@
   50% { transform: translateY(-10px); }
 }
 
+@keyframes float-gentle {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-6px); }
+}
+
+@keyframes pulse-ring {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
 @keyframes progress-bar {
   0% { width: 0%; }
   100% { width: 72%; }
+}
+
+@keyframes trace-path {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 @keyframes pulse-soft {
@@ -231,6 +246,18 @@ body {
 
 .animate-pulse-soft {
   animation: pulse-soft 2s ease-in-out infinite;
+}
+
+.path-trace {
+  animation-name: trace-path;
+  animation-timing-function: ease;
+  animation-fill-mode: forwards;
+}
+
+.path-arrive {
+  animation-name: trace-path;
+  animation-timing-function: ease;
+  animation-fill-mode: forwards;
 }
 
 .delay-100 {
