@@ -15,7 +15,7 @@ export function Platform3D({
   selected = false,
   locked = false,
   completed = false,
-  selectionColor = "#6633ff",
+  selectionColor = "#FF8800", // Default to Major Orange for high visibility
   size = 120,
   rotationSpeed = 2.5,
   onClick,
@@ -28,64 +28,66 @@ export function Platform3D({
   const center = viewBoxSize / 2;
 
   // Colors based on state - adapted for dark theme with better state differentiation
+  // Using user's palette for accents while keeping base dark
   const getColors = () => {
     if (locked) {
       return {
-        top: "#2a2a35",
-        topLight: "#35353f",
-        topHighlight: "#3a3a45",
-        side: "#1f1f28",
-        sideDeep: "#15151c",
-        ring: "#252530",
-        center: "#2d2d38",
+        top: "#1a1a20",
+        topLight: "#252530",
+        topHighlight: "#2a2a35",
+        side: "#101015",
+        sideDeep: "#0a0a0e",
+        ring: "#1a1a20",
+        center: "#1f1f25",
         glow: "transparent",
       };
     }
     if (selected) {
+      // Use selectionColor for the platform itself when selected
       return {
-        top: "#4a3a6a",
-        topLight: "#5a4a7a",
-        topHighlight: "#6a5a8a",
-        side: "#3a2a58",
-        sideDeep: "#2a1a48",
-        ring: "#5040a0",
-        center: "#6050b0",
-        glow: "rgba(102, 51, 255, 0.4)",
+        top: "#2a2a35", // Keep platform darkish to let ring pop
+        topLight: "#353545",
+        topHighlight: "#454555",
+        side: "#1a1a25",
+        sideDeep: "#101015",
+        ring: selectionColor,
+        center: selectionColor, // Center dot matches selection
+        glow: selectionColor, // Glow matches selection
       };
     }
     if (completed) {
       return {
-        top: "#3a3a4a",
-        topLight: "#454555",
-        topHighlight: "#505060",
-        side: "#2a2a38",
-        sideDeep: "#1a1a28",
-        ring: "#303040",
-        center: "#404050",
-        glow: "transparent",
+        top: "#252530",
+        topLight: "#303040",
+        topHighlight: "#3a3a4a",
+        side: "#1a1a25",
+        sideDeep: "#101015",
+        ring: "#19FF94", // Minor Green for completed
+        center: "#19FF94",
+        glow: "rgba(25, 255, 148, 0.2)",
       };
     }
     // Default/hover states
     if (isHovered) {
       return {
-        top: "#555565",
-        topLight: "#656575",
-        topHighlight: "#707080",
-        side: "#454555",
-        sideDeep: "#353545",
-        ring: "#505060",
-        center: "#606070",
-        glow: "rgba(102, 51, 255, 0.15)",
+        top: "#353545",
+        topLight: "#454555",
+        topHighlight: "#505060",
+        side: "#252530",
+        sideDeep: "#1a1a20",
+        ring: "#6633FF", // Minor Purple for hover
+        center: "#505060",
+        glow: "rgba(102, 51, 255, 0.25)",
       };
     }
     return {
-      top: "#4a4a5a",
-      topLight: "#5a5a6a",
-      topHighlight: "#656575",
-      side: "#3a3a48",
-      sideDeep: "#2a2a38",
-      ring: "#404050",
-      center: "#505060",
+      top: "#2a2a35",
+      topLight: "#353545",
+      topHighlight: "#404050",
+      side: "#1f1f28",
+      sideDeep: "#15151c",
+      ring: "#353545",
+      center: "#353545",
       glow: "transparent",
     };
   };
@@ -109,8 +111,8 @@ export function Platform3D({
         cursor: locked ? "default" : "pointer",
         transition: "transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), filter 0.3s ease",
         transform: getTransform(),
-        filter: selected ? `drop-shadow(0 4px 20px ${colors.glow})` :
-                isHovered ? `drop-shadow(0 6px 16px rgba(0,0,0,0.4))` : "none",
+        filter: selected ? `drop-shadow(0 0 30px ${colors.glow})` : // Stronger glow for visibility
+                isHovered ? `drop-shadow(0 6px 20px ${colors.glow})` : "none",
         isolation: "isolate",
       }}
       onClick={locked ? undefined : onClick}
@@ -140,13 +142,11 @@ export function Platform3D({
             x2="300"
             y2="0"
           >
-            <stop offset="0%" stopColor={selectionColor} stopOpacity="0.3" />
-            <stop offset="15%" stopColor="#FFFFFF" stopOpacity="1" />
-            <stop offset="30%" stopColor={selectionColor} stopOpacity="0.95" />
-            <stop offset="50%" stopColor={selectionColor} stopOpacity="0.4" />
-            <stop offset="70%" stopColor={selectionColor} stopOpacity="0.3" />
-            <stop offset="85%" stopColor="#FFFFFF" stopOpacity="0.6" />
-            <stop offset="100%" stopColor={selectionColor} stopOpacity="0.3" />
+            <stop offset="0%" stopColor={selectionColor} stopOpacity="0.1" />
+            <stop offset="20%" stopColor={selectionColor} stopOpacity="0.8" />
+            <stop offset="50%" stopColor="#FFFFFF" stopOpacity="1" />
+            <stop offset="80%" stopColor={selectionColor} stopOpacity="0.8" />
+            <stop offset="100%" stopColor={selectionColor} stopOpacity="0.1" />
             <animateTransform
               attributeName="gradientTransform"
               type="rotate"
@@ -166,9 +166,9 @@ export function Platform3D({
             x2="300"
             y2="0"
           >
-            <stop offset="0%" stopColor={selectionColor} stopOpacity="0.2" />
-            <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.5" />
-            <stop offset="100%" stopColor={selectionColor} stopOpacity="0.2" />
+            <stop offset="0%" stopColor={selectionColor} stopOpacity="0.1" />
+            <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.6" />
+            <stop offset="100%" stopColor={selectionColor} stopOpacity="0.1" />
             <animateTransform
               attributeName="gradientTransform"
               type="rotate"
@@ -202,7 +202,7 @@ export function Platform3D({
           >
             <stop offset="0%" stopColor={colors.side} />
             <stop offset="60%" stopColor={colors.sideDeep} />
-            <stop offset="100%" stopColor={locked ? "#101018" : "#121218"} />
+            <stop offset="100%" stopColor={locked ? "#050508" : "#08080c"} />
           </linearGradient>
 
           {/* Rim highlight gradient */}
@@ -213,9 +213,9 @@ export function Platform3D({
             x2="100%"
             y2="0%"
           >
-            <stop offset="0%" stopColor="rgba(255,255,255,0.05)" />
-            <stop offset="50%" stopColor="rgba(255,255,255,0.15)" />
-            <stop offset="100%" stopColor="rgba(255,255,255,0.05)" />
+            <stop offset="0%" stopColor="rgba(255,255,255,0.1)" />
+            <stop offset="50%" stopColor="rgba(255,255,255,0.4)" />
+            <stop offset="100%" stopColor="rgba(255,255,255,0.1)" />
           </linearGradient>
 
           {/* Glow filter - enhanced */}
@@ -226,8 +226,8 @@ export function Platform3D({
             width="200%"
             height="200%"
           >
-            <feGaussianBlur stdDeviation="5" result="blur" />
-            <feFlood floodColor={selectionColor} floodOpacity="0.7" />
+            <feGaussianBlur stdDeviation="8" result="blur" />
+            <feFlood floodColor={selectionColor} floodOpacity="0.6" />
             <feComposite in2="blur" operator="in" />
             <feMerge>
               <feMergeNode />
@@ -246,9 +246,9 @@ export function Platform3D({
             <feDropShadow
               dx="0"
               dy="8"
-              stdDeviation="10"
+              stdDeviation="12"
               floodColor="#000"
-              floodOpacity="0.5"
+              floodOpacity="0.6"
             />
           </filter>
 
@@ -257,9 +257,9 @@ export function Platform3D({
             <feComponentTransfer in="SourceAlpha">
               <feFuncA type="table" tableValues="1 0" />
             </feComponentTransfer>
-            <feGaussianBlur stdDeviation="3" />
+            <feGaussianBlur stdDeviation="4" />
             <feOffset dx="0" dy="2" result="offsetblur" />
-            <feFlood floodColor="#000" floodOpacity="0.4" result="color" />
+            <feFlood floodColor="#000" floodOpacity="0.5" result="color" />
             <feComposite in2="offsetblur" operator="in" />
             <feComposite in2="SourceAlpha" operator="in" />
             <feMerge>
@@ -328,7 +328,7 @@ export function Platform3D({
             ry={24}
             fill="none"
             stroke={`url(#rimGrad-${uniqueId})`}
-            strokeWidth="2"
+            strokeWidth="1.5"
           />
 
           {/* Inner decorative ring */}
@@ -339,8 +339,8 @@ export function Platform3D({
             ry={17}
             fill="none"
             stroke={colors.ring}
-            strokeWidth="8"
-            opacity="0.6"
+            strokeWidth={selected ? "3" : "2"}
+            opacity="0.8"
           />
 
           {/* Center platform */}
@@ -350,26 +350,8 @@ export function Platform3D({
             rx={30}
             ry={10}
             fill={colors.center}
+            opacity={selected ? 0.8 : 0.3}
           />
-
-          {/* Center highlight */}
-          {selected && (
-            <ellipse
-              cx={center}
-              cy={center * 0.40}
-              rx={20}
-              ry={7}
-              fill={selectionColor}
-              opacity="0.3"
-            >
-              <animate
-                attributeName="opacity"
-                values="0.2;0.4;0.2"
-                dur="2s"
-                repeatCount="indefinite"
-              />
-            </ellipse>
-          )}
         </g>
 
         {/* Selection ring with rotating shine - rendered ABOVE platform */}
@@ -379,45 +361,34 @@ export function Platform3D({
             <ellipse
               cx={center}
               cy={center * 0.50}
-              rx={125}
-              ry={43}
+              rx={130}
+              ry={45}
               fill="none"
               stroke={selectionColor}
-              strokeWidth="16"
-              opacity="0.2"
+              strokeWidth="20"
+              opacity="0.15"
               filter={`url(#glow-${uniqueId})`}
             />
             {/* Main rotating ring */}
             <ellipse
               cx={center}
               cy={center * 0.50}
-              rx={122}
-              ry={42}
+              rx={125}
+              ry={43}
               fill="none"
               stroke={`url(#rotatingShine-${uniqueId})`}
-              strokeWidth="6"
+              strokeWidth="4"
             />
             {/* Inner counter-rotating ring */}
             <ellipse
               cx={center}
               cy={center * 0.50}
-              rx={115}
-              ry={40}
+              rx={118}
+              ry={41}
               fill="none"
               stroke={`url(#rotatingShineInner-${uniqueId})`}
-              strokeWidth="2"
-              opacity="0.7"
-            />
-            {/* Innermost thin accent */}
-            <ellipse
-              cx={center}
-              cy={center * 0.50}
-              rx={110}
-              ry={38}
-              fill="none"
-              stroke={selectionColor}
               strokeWidth="1"
-              opacity="0.5"
+              opacity="0.9"
             />
           </g>
         )}
@@ -428,11 +399,12 @@ export function Platform3D({
         <div
           style={{
             position: "absolute",
-            top: "-20%",
+            top: "-25%", // Lift icon slightly higher
             left: "50%",
             transform: "translateX(-50%)",
             zIndex: 20,
             animation: selected ? "float-gentle 3s ease-in-out infinite" : "none",
+            filter: selected ? `drop-shadow(0 0 15px ${selectionColor})` : "none", // Add glow to icon when selected
           }}
         >
           {icon}
@@ -448,33 +420,35 @@ interface GemIconProps {
   size?: number;
 }
 
-export function GemIcon({ color = "#10b981", size = 40 }: GemIconProps) {
+export function GemIcon({ color = "#FF8800", size = 40 }: GemIconProps) {
+    const uniqueId = useId().replace(/:/g, "");
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" fill="none">
       <defs>
-        <linearGradient id="gemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor={color} />
-          <stop offset="100%" stopColor="#059669" />
+        <linearGradient id={`gemGrad-${uniqueId}`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="50%" stopColor={color} />
+          <stop offset="100%" stopColor={color} />
         </linearGradient>
-        <filter id="gemShadow">
+        <filter id={`gemShadow-${uniqueId}`}>
           <feDropShadow
             dx="0"
             dy="2"
-            stdDeviation="2"
-            floodColor="#000"
-            floodOpacity="0.3"
+            stdDeviation="3"
+            floodColor={color}
+            floodOpacity="0.5"
           />
         </filter>
       </defs>
-      <g filter="url(#gemShadow)">
+      <g filter={`url(#gemShadow-${uniqueId})`}>
         {/* Gem shape */}
-        <path d="M20 5 L32 15 L20 35 L8 15 Z" fill="url(#gemGrad)" />
+        <path d="M20 5 L32 15 L20 35 L8 15 Z" fill={`url(#gemGrad-${uniqueId})`} />
         {/* Top facet */}
-        <path d="M20 5 L32 15 L20 18 L8 15 Z" fill="#34d399" />
+        <path d="M20 5 L32 15 L20 18 L8 15 Z" fill="rgba(255,255,255,0.4)" />
         {/* Highlight */}
-        <path d="M12 14 L20 8 L20 16 Z" fill="#6ee7b7" opacity="0.8" />
+        <path d="M12 14 L20 8 L20 16 Z" fill="#FFFFFF" opacity="0.9" />
         {/* Dark facet */}
-        <path d="M20 18 L32 15 L20 35 Z" fill="#059669" />
+        <path d="M20 18 L32 15 L20 35 Z" fill="rgba(0,0,0,0.2)" />
       </g>
     </svg>
   );

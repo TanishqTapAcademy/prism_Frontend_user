@@ -2,22 +2,27 @@
 
 @theme {
   /* ========================================
-     PROFESSIONAL COLOR SYSTEM
+     PROFESSIONAL COLOR SYSTEM (User Defined)
      ======================================== */
 
-  /* Primary Brand Color - Violet (main accent) */
-  --color-primary: #6633ff;
+  /* Major Colors (Warm / Energy) */
+  --color-major-red: #FF1919;
+  --color-major-orange: #FF8800;
+  --color-major-yellow: #FFEA00;
+
+  /* Minor Colors (Cool / Tech) */
+  --color-minor-purple: #6633FF;
+  --color-minor-cyan: #00D5FF;
+  --color-minor-green: #19FF94;
+
+  /* Primary Brand Color - mapped to Minor Purple as base */
+  --color-primary: var(--color-minor-purple);
   --color-primary-light: #8055ff;
   --color-primary-dark: #5020dd;
 
-  /* Secondary Accent - Cyan (highlights, links) */
-  --color-accent: #00c2e0;
+  /* Secondary Accent - mapped to Minor Cyan */
+  --color-accent: var(--color-minor-cyan);
   --color-accent-light: #22d3ee;
-
-  /* Semantic Colors */
-  --color-success: #10b981;
-  --color-warning: #f59e0b;
-  --color-error: #ef4444;
 
   /* Background Layers (darkest to lightest) */
   --color-bg-base: #030303;
@@ -34,23 +39,27 @@
   --color-border: rgba(255, 255, 255, 0.08);
   --color-border-light: rgba(255, 255, 255, 0.12);
 
-  /* Legacy brand colors (use sparingly for brand gradient only) */
-  --color-brand-violet: #6633ff;
-  --color-brand-blue: #00d5ff;
-  --color-brand-green: #19ff94;
-  --color-brand-yellow: #ffea00;
-  --color-brand-tangerine: #ff8800;
-  --color-brand-red: #ff1919;
-
-  /* Brand gradient (use only for hero text accent) */
+  /* Brand gradient (Rainbow) */
   --background-image-brand-spectrum: linear-gradient(
     90deg,
-    var(--color-brand-violet),
-    var(--color-brand-blue),
-    var(--color-brand-green),
-    var(--color-brand-yellow),
-    var(--color-brand-tangerine),
-    var(--color-brand-red)
+    var(--color-minor-purple),
+    var(--color-minor-cyan),
+    var(--color-minor-green),
+    var(--color-major-yellow),
+    var(--color-major-orange),
+    var(--color-major-red)
+  );
+  
+  /* Rainbow Dome Gradient */
+  --background-image-rainbow-dome: radial-gradient(
+    circle at 50% 0%,
+    rgba(255, 25, 25, 0.15),    /* Red */
+    rgba(255, 136, 0, 0.1),     /* Orange */
+    rgba(255, 234, 0, 0.05),    /* Yellow */
+    rgba(25, 255, 148, 0.05),   /* Green */
+    rgba(0, 213, 255, 0.05),    /* Cyan */
+    rgba(102, 51, 255, 0.05),   /* Purple */
+    transparent 70%
   );
 
   /* Animations */
@@ -79,21 +88,13 @@
 }
 
 @keyframes shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
 }
 
 @keyframes progress {
-  0% {
-    width: 0%;
-  }
-  100% {
-    width: 100%;
-  }
+  0% { width: 0%; }
+  100% { width: 100%; }
 }
 
 .animate-shimmer {
@@ -125,9 +126,7 @@
 }
 
 @keyframes trace-path {
-  to {
-    stroke-dashoffset: 0;
-  }
+  to { stroke-dashoffset: 0; }
 }
 
 @keyframes pulse-soft {
@@ -169,15 +168,7 @@ body {
 
 /* Brand gradient text - use sparingly (hero only) */
 .brand-gradient-text {
-  background: linear-gradient(
-    90deg,
-    #6633ff,
-    #00d5ff,
-    #19ff94,
-    #ffea00,
-    #ff8800,
-    #ff1919
-  );
+  background: var(--background-image-brand-spectrum);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -186,6 +177,12 @@ body {
 /* ========================================
    BACKGROUNDS
    ======================================== */
+
+/* Rainbow Dome Background */
+.rainbow-dome {
+  background: var(--background-image-rainbow-dome);
+  filter: blur(80px);
+}
 
 /* Subtle ambient glow - single color, professional */
 .ambient-glow {
@@ -260,27 +257,16 @@ body {
   animation-fill-mode: forwards;
 }
 
-.delay-100 {
-  animation-delay: 0.1s;
-  opacity: 0;
-}
-
-.delay-200 {
-  animation-delay: 0.2s;
-  opacity: 0;
-}
-
-.delay-300 {
-  animation-delay: 0.3s;
-  opacity: 0;
-}
+.delay-100 { animation-delay: 0.1s; opacity: 0; }
+.delay-200 { animation-delay: 0.2s; opacity: 0; }
+.delay-300 { animation-delay: 0.3s; opacity: 0; }
 
 /* ========================================
    INTERACTIVE STATES
    ======================================== */
 
 ::selection {
-  background-color: #6633ff;
+  background-color: var(--color-major-orange);
   color: white;
 }
 
@@ -295,7 +281,7 @@ a.text-white {
 
 button:focus-visible,
 a:focus-visible {
-  outline: 2px solid #6633ff;
+  outline: 2px solid var(--color-major-yellow);
   outline-offset: 2px;
 }
 

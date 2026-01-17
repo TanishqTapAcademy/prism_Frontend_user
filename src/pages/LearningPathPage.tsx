@@ -8,6 +8,29 @@ type PathItem = {
   locked: boolean;
   completed: boolean;
   isPhase: boolean;
+  color: string; // Add color to path item
+};
+
+// Major & Minor Colors from user request
+const COLORS = {
+  majorRed: "#FF1919",
+  majorOrange: "#FF8800",
+  majorYellow: "#FFEA00",
+  minorGreen: "#19FF94",
+  minorCyan: "#00D5FF",
+  minorPurple: "#6633FF",
+};
+
+const getPhaseColor = (phaseNumber: number) => {
+  const palette = [
+    COLORS.majorRed,
+    COLORS.majorOrange,
+    COLORS.majorYellow,
+    COLORS.minorGreen,
+    COLORS.minorCyan,
+    COLORS.minorPurple,
+  ];
+  return palette[phaseNumber % palette.length];
 };
 
 const getPhaseIcon = (phaseNumber: number) => {
@@ -53,6 +76,17 @@ export function LearningPathPage() {
     "This is the finalized, locked syllabus order for the Data Structures & Algorithms course.";
   const totalTopics = dsaCourse.phases.reduce((acc, p) => acc + p.topics.length, 0);
 
+  // Get current color based on selection
+  const getCurrentColor = () => {
+    if (selectedPhaseId) {
+      const phase = dsaCourse.phases.find((p) => p.id === selectedPhaseId);
+      if (phase) return getPhaseColor(phase.phaseNumber);
+    }
+    return COLORS.majorOrange; // Default
+  };
+
+  const currentColor = getCurrentColor();
+
   // Get current card data
   const getCurrentCardData = () => {
     if (currentView === "course") {
@@ -93,6 +127,7 @@ export function LearningPathPage() {
           locked: false,
           completed: false,
           isPhase: true,
+          color: getPhaseColor(phase.phaseNumber),
         })
       );
     } else if (selectedPhaseId) {
@@ -105,6 +140,7 @@ export function LearningPathPage() {
             locked: false,
             completed: false,
             isPhase: false,
+            color: getPhaseColor(phase.phaseNumber), // Topics inherit phase color
           })
         );
     }
@@ -232,12 +268,21 @@ export function LearningPathPage() {
       : null;
 
   return (
-    <div className="relative min-h-screen w-full bg-bg-base overflow-hidden">
-      {/* Background Gradient */}
+    <div className="relative min-h-screen w-full bg-bg-base overflow-hidden font-sans">
+      {/* Background Gradient - "Rainbow Dome" */}
       <div className="absolute inset-0 pointer-events-none">
         <div
-          className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/10 blur-[120px] rounded-full transition-opacity duration-1000"
-          style={{ opacity: isLoaded ? 1 : 0 }}
+          className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[120vw] h-[80vh] rounded-full rainbow-dome transition-all duration-1000 opacity-60"
+          style={{ opacity: isLoaded ? 0.6 : 0 }}
+        />
+        {/* Dynamic Highlight Blob based on selection color */}
+        <div 
+           className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full blur-[100px] transition-all duration-1000"
+           style={{
+             background: currentColor,
+             opacity: 0.15,
+             transform: `translate(${currentView === 'phase' ? '20%' : '-20%'}, ${currentView === 'phase' ? '10%' : '-10%'})`
+           }}
         />
       </div>
 
@@ -256,23 +301,28 @@ export function LearningPathPage() {
             <button
               onClick={handleBack}
               disabled={isTransitioning}
-              className="mb-4 flex items-center gap-2 text-text-secondary hover:text-white transition-colors duration-200 group"
+              className="mb-6 flex items-center gap-2 text-text-secondary hover:text-white transition-colors duration-200 group"
               style={{
                 opacity: isTransitioning ? 0.5 : 1,
               }}
             >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                className="transition-transform group-hover:-translate-x-1"
+              <div 
+                className="w-8 h-8 rounded-full flex items-center justify-center bg-white/5 group-hover:bg-white/10 transition-colors"
+                style={{ border: `1px solid ${COLORS.minorPurple}` }}
               >
-                <polyline points="15 18 9 12 15 6" />
-              </svg>
-              <span className="text-sm font-medium">Back to Course</span>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke={COLORS.minorPurple}
+                  strokeWidth="2"
+                  className="transition-transform group-hover:-translate-x-0.5"
+                >
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+              </div>
+              <span className="text-sm font-medium tracking-wide">BACK TO COURSE</span>
             </button>
           )}
 
@@ -288,88 +338,62 @@ export function LearningPathPage() {
             }}
           >
             <div
-              className="relative overflow-hidden rounded-2xl p-px"
+              className="relative overflow-hidden rounded-3xl p-px"
               style={{
-                background:
-                  "linear-gradient(135deg, rgba(102,51,255,0.3) 0%, rgba(102,51,255,0.05) 50%, rgba(255,255,255,0.05) 100%)",
+                background: `linear-gradient(135deg, ${currentColor}80 0%, ${currentColor}20 50%, rgba(255,255,255,0.1) 100%)`,
+                boxShadow: `0 20px 50px -20px ${currentColor}40`
               }}
             >
               <div
-                className="relative rounded-2xl p-7"
+                className="relative rounded-3xl p-8 h-full backdrop-blur-xl"
                 style={{
-                  background:
-                    "linear-gradient(145deg, rgba(20,20,20,0.98) 0%, rgba(10,10,10,0.98) 100%)",
+                  background: "linear-gradient(160deg, rgba(20,20,25,0.95) 0%, rgba(10,10,12,0.98) 100%)",
                 }}
               >
                 {/* Icon */}
-                <div className="relative mb-6">
+                <div className="relative mb-8">
                   <div
-                    className="w-20 h-20 rounded-2xl flex items-center justify-center text-4xl"
+                    className="w-24 h-24 rounded-2xl flex items-center justify-center text-5xl relative overflow-hidden group"
                     style={{
-                      background:
-                        "linear-gradient(135deg, rgba(102,51,255,0.25) 0%, rgba(102,51,255,0.1) 100%)",
-                      boxShadow:
-                        "0 4px 20px rgba(102,51,255,0.2), inset 0 1px 0 rgba(255,255,255,0.1)",
+                      background: `linear-gradient(135deg, ${currentColor}25 0%, ${currentColor}05 100%)`,
+                      boxShadow: `inset 0 0 0 1px ${currentColor}30, 0 8px 30px ${currentColor}20`,
                     }}
                   >
+                    <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                     {currentCard.icon}
                   </div>
                 </div>
 
                 {/* Title */}
-                <h1 className="text-3xl font-bold text-white mb-4 tracking-tight">
+                <h1 
+                  className="text-4xl font-bold text-white mb-4 tracking-tight leading-tight"
+                  style={{ 
+                    textShadow: `0 0 40px ${currentColor}40`
+                  }}
+                >
                   {currentCard.title}
                 </h1>
 
                 {/* Description */}
-                <p className="text-base text-text-secondary leading-relaxed mb-6">
+                <p className="text-lg text-text-secondary leading-relaxed mb-8 font-light">
                   {currentCard.description}
                 </p>
 
                 {/* Stats */}
-                <div className="flex gap-6">
-                  <div className="flex items-center gap-2">
-                    <div
-                      className="w-8 h-8 rounded-lg flex items-center justify-center"
-                      style={{ background: "rgba(255,255,255,0.05)" }}
-                    >
-                      <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        className="text-text-secondary"
-                      >
-                        <circle cx="12" cy="12" r="10" />
-                        <path d="M12 6v6l4 2" />
-                      </svg>
+                <div className="flex gap-4">
+                  <div className="flex-1 bg-white/5 rounded-xl p-4 border border-white/5 hover:border-white/10 transition-colors">
+                    <div className="text-xs text-text-muted uppercase tracking-wider mb-1 font-medium">Lessons</div>
+                    <div className="text-2xl font-bold text-white flex items-baseline gap-1">
+                      {currentCard.totalLessons}
+                      <span className="text-sm font-normal text-text-muted">total</span>
                     </div>
-                    <span className="text-sm font-medium text-white">
-                      {currentCard.totalLessons} Lessons
-                    </span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <div
-                      className="w-8 h-8 rounded-lg flex items-center justify-center"
-                      style={{ background: "rgba(255,255,255,0.05)" }}
-                    >
-                      <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        className="text-text-secondary"
-                      >
-                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-                      </svg>
+                  <div className="flex-1 bg-white/5 rounded-xl p-4 border border-white/5 hover:border-white/10 transition-colors">
+                    <div className="text-xs text-text-muted uppercase tracking-wider mb-1 font-medium">Exercises</div>
+                    <div className="text-2xl font-bold text-white flex items-baseline gap-1">
+                      {currentCard.totalExercises}
+                      <span className="text-sm font-normal text-text-muted">total</span>
                     </div>
-                    <span className="text-sm font-medium text-white">
-                      {currentCard.totalExercises} Exercises
-                    </span>
                   </div>
                 </div>
               </div>
@@ -378,15 +402,21 @@ export function LearningPathPage() {
 
           {/* Navigation indicator */}
           <div
-            className="mt-4 flex items-center gap-2 text-xs text-text-muted transition-opacity duration-300"
-            style={{ opacity: isTransitioning ? 0 : 0.7 }}
+            className="mt-8 flex items-center gap-3 text-xs font-medium tracking-widest uppercase transition-opacity duration-300"
+            style={{ opacity: isTransitioning ? 0 : 0.6 }}
           >
-            <span className={currentView === "course" ? "text-primary font-semibold" : ""}>
+            <span 
+              className={currentView === "course" ? "text-white" : "text-text-muted"}
+              style={{ color: currentView === "course" ? currentColor : undefined }}
+            >
               Course
             </span>
-            <span>→</span>
-            <span className={currentView === "phase" ? "text-primary font-semibold" : ""}>
-              {currentView === "phase" ? currentCard.title : "Phase"}
+            <span className="text-text-muted">/</span>
+            <span 
+              className={currentView === "phase" ? "text-white" : "text-text-muted"}
+              style={{ color: currentView === "phase" ? currentColor : undefined }}
+            >
+              {currentView === "phase" ? currentCard.title.split(":")[0] : "Phase"}
             </span>
           </div>
         </div>
@@ -396,24 +426,23 @@ export function LearningPathPage() {
           {/* Phase Header (only shown when inside a phase) */}
           {phaseHeader && (
             <div
-              className="p-10 pb-6 transition-all duration-700"
+              className="p-10 pb-6 transition-all duration-700 sticky top-0 z-30 pointer-events-none"
               style={{
                 opacity: isTransitioning ? 0 : 1,
                 transform: isTransitioning ? "translateY(-20px)" : "translateY(0)",
               }}
             >
               <div
-                className="inline-block px-14 py-5 rounded-full border-2 border-primary"
+                className="inline-block px-10 py-4 rounded-full backdrop-blur-md"
                 style={{
-                  background:
-                    "linear-gradient(145deg, rgba(20,20,20,0.95) 0%, rgba(10,10,10,0.95) 100%)",
-                  boxShadow: "0 4px 24px rgba(102,51,255,0.2)",
+                  background: `linear-gradient(90deg, ${currentColor}15 0%, rgba(0,0,0,0) 100%)`,
+                  borderLeft: `4px solid ${currentColor}`,
                 }}
               >
-                <div className="text-sm font-semibold text-primary uppercase tracking-widest mb-1 text-center">
+                <div className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: currentColor }}>
                   Phase {phaseHeader.phaseNumber}
                 </div>
-                <div className="text-xl font-bold text-white text-center tracking-tight">
+                <div className="text-2xl font-bold text-white tracking-tight">
                   {phaseHeader.title}
                 </div>
               </div>
@@ -428,20 +457,23 @@ export function LearningPathPage() {
                 opacity: isTransitioning ? 0 : 1,
               }}
             >
-              <h2 className="text-2xl font-semibold text-white tracking-tight">Select a Phase</h2>
-              <p className="text-base text-text-secondary mt-2">
-                Click a phase to view its topics
+              <h2 className="text-3xl font-bold text-white tracking-tight">Your Learning Path</h2>
+              <p className="text-lg text-text-secondary mt-2">
+                Select a phase to continue your journey
               </p>
             </div>
           )}
 
           {/* Scrollable Path */}
           <div
-            className="flex-1 overflow-y-auto px-10 pb-[200px] transition-opacity duration-300"
+            className="flex-1 overflow-y-auto px-10 pb-[200px] transition-opacity duration-300 scroll-smooth"
             style={{ opacity: isTransitioning ? 0.3 : 1 }}
           >
             {/* Path Container */}
-            <div className="flex flex-col gap-14 pl-10 py-8">
+            <div className="flex flex-col gap-20 pl-16 py-12 pt-24 pb-8 relative">
+                {/* Connecting Line */}
+                <div className="absolute left-[124px] top-20 bottom-20 w-[2px] bg-white/5 -z-10" />
+
               {currentItems.map((item, index) => {
                 const isVisible = visibleNodes.includes(item.id);
                 const isClickable = !item.locked;
@@ -460,74 +492,70 @@ export function LearningPathPage() {
                 return (
                   <div
                     key={item.id}
-                    className={`flex items-center gap-10 transition-all duration-600 ${
+                    className={`flex items-center gap-12 transition-all duration-600 group ${
                       isClickable ? "cursor-pointer" : "cursor-default"
                     }`}
                     style={{
                       marginLeft: index % 2 === 0 ? "0px" : "80px",
                       opacity: isVisible ? 1 : 0,
                       transform: isVisible
-                        ? `translateY(0) scale(${isSelected ? 1.02 : 1})`
-                        : "translateY(25px) scale(0.85)",
+                        ? `translateY(0) scale(${isSelected ? 1.05 : 1})`
+                        : "translateY(40px) scale(0.9)",
                       transitionTimingFunction: "cubic-bezier(0.34, 1.56, 0.64, 1)",
                     }}
                     onClick={isClickable ? handleItemClick : undefined}
                   >
-                    <Platform3D
-                      selected={
-                        currentView === "course"
-                          ? selectedPhaseId === item.id
-                          : selectedTopicId === item.id
-                      }
-                      locked={item.locked}
-                      completed={item.completed}
-                      size={item.locked ? 100 : 130}
-                      onClick={handleItemClick}
-                      icon={
-                        (currentView === "course"
-                          ? selectedPhaseId === item.id && !item.locked
-                          : selectedTopicId === item.id && !item.locked) ? (
-                          <GemIcon size={44} />
-                        ) : null
-                      }
-                    />
-                    <div className="flex flex-col" onClick={isClickable ? handleItemClick : undefined}>
+                    <div className="relative">
+                        {/* Connecting Line Dot */}
+                        <div className="absolute top-1/2 left-[-60px] w-3 h-3 rounded-full bg-white/10 -translate-y-1/2" />
+                        
+                        <Platform3D
+                        selected={isSelected}
+                        locked={item.locked}
+                        completed={item.completed}
+                        selectionColor={item.color}
+                        size={item.locked ? 110 : 140}
+                        onClick={handleItemClick}
+                        icon={
+                            (isSelected && !item.locked) ? (
+                            <GemIcon color={item.color} size={48} />
+                            ) : null
+                        }
+                        />
+                    </div>
+                    
+                    <div className="flex flex-col relative">
                       <span
-                        className="text-lg font-semibold transition-all duration-300"
+                        className="text-xl font-bold transition-all duration-300 tracking-tight"
                         style={{
                           color:
                             item.locked
                               ? "#52525b"
-                              : (currentView === "course" && selectedPhaseId === item.id) ||
-                                (currentView === "phase" && selectedTopicId === item.id)
+                              : isSelected
                               ? "#ffffff"
                               : item.completed
-                              ? "#a78bfa"
-                              : "#9ca3af",
-                          textShadow:
-                            (currentView === "course" && selectedPhaseId === item.id) ||
-                            (currentView === "phase" && selectedTopicId === item.id)
-                              ? "0 0 20px rgba(102, 51, 255, 0.3)"
+                              ? "#a78bfa" // Completed color
+                              : "#d4d4d8", // Default text color
+                          textShadow: isSelected
+                              ? `0 0 30px ${item.color}80`
                               : "none",
                         }}
                       >
                         {item.title}
                       </span>
-                      {currentView === "course" && selectedPhaseId === item.id && (
-                        <span className="text-sm text-primary mt-1.5 font-medium flex items-center gap-1">
-                          {index === 0 && <span className="text-xs bg-primary/20 px-2 py-0.5 rounded-full mr-1">Start Here</span>}
-                          Click to explore →
+                      
+                      {isSelected && (
+                        <span 
+                            className="text-sm font-bold mt-2 flex items-center gap-2 animate-fade-in"
+                            style={{ color: item.color }}
+                        >
+                          {index === 0 && <span className="text-[10px] bg-white/10 px-2 py-0.5 rounded uppercase tracking-wider text-white">Start</span>}
                         </span>
                       )}
-                      {currentView === "phase" && selectedTopicId === item.id && (
-                        <span className="text-sm text-primary mt-1.5 font-medium flex items-center gap-1">
-                          {index === 0 && <span className="text-xs bg-primary/20 px-2 py-0.5 rounded-full mr-1">First Topic</span>}
-                          Selected
-                        </span>
-                      )}
+                      
                       {currentView === "course" && item.completed && selectedPhaseId !== item.id && (
-                        <span className="text-sm text-primary mt-1">
-                          In Progress
+                        <span className="text-sm text-green-400 mt-1 font-medium flex items-center gap-1">
+                          ✓ Completed
                         </span>
                       )}
                     </div>
@@ -540,49 +568,44 @@ export function LearningPathPage() {
           {/* Bottom Action Card - only show when in phase view with a selected topic */}
           {selectedTopicData && (
             <div
-              className="fixed bottom-8 left-1/2 transform -translate-x-1/4 z-50 transition-all duration-500"
+              className="fixed bottom-10 left-1/2 transform -translate-x-1/4 z-50 transition-all duration-500"
               style={{
                 opacity: isTransitioning ? 0 : 1,
                 transform: isTransitioning
-                  ? "translateX(-25%) translateY(30px) scale(0.95)"
+                  ? "translateX(-25%) translateY(40px) scale(0.9)"
                   : "translateX(-25%) translateY(0) scale(1)",
               }}
             >
               <div
-                className="relative overflow-hidden rounded-2xl p-px"
+                className="relative overflow-hidden rounded-full p-px"
                 style={{
-                  background:
-                    "linear-gradient(135deg, rgba(102,51,255,0.5) 0%, rgba(102,51,255,0.15) 50%, rgba(255,255,255,0.1) 100%)",
+                  background: `linear-gradient(90deg, ${currentColor}, ${COLORS.majorYellow}, ${currentColor})`,
+                  // Keep this border static (no shimmer/movement)
+                  backgroundSize: "100% 100%",
                 }}
               >
                 <div
-                  className="rounded-2xl px-12 py-7 min-w-[360px] text-center backdrop-blur-sm"
+                  className="rounded-full px-10 py-4 min-w-[400px] flex items-center justify-between gap-8 backdrop-blur-xl"
                   style={{
-                    background:
-                      "linear-gradient(145deg, rgba(20,20,20,0.98) 0%, rgba(10,10,10,0.98) 100%)",
-                    boxShadow: "0 12px 48px rgba(0,0,0,0.5)",
+                    background: "#0a0a0a",
+                    boxShadow: `0 10px 40px -10px ${currentColor}40`
                   }}
                 >
-                  <h3 className="text-xl font-bold text-white mb-5 tracking-tight">
-                    {selectedTopicData.title}
-                  </h3>
+                  <div className="flex flex-col">
+                     <span className="text-xs text-text-muted uppercase tracking-wider font-semibold">Ready to start?</span>
+                     <h3 className="text-lg font-bold text-white tracking-tight truncate max-w-[250px]">
+                        {selectedTopicData.title}
+                    </h3>
+                  </div>
+                  
                   <button
-                    className="w-full py-4 px-8 rounded-full text-lg font-semibold text-white transition-all duration-250 hover:scale-[1.03] active:scale-[0.97]"
+                    className="py-3 px-8 rounded-full text-sm font-bold text-black transition-all duration-250 hover:scale-[1.05] active:scale-[0.95] whitespace-nowrap"
                     style={{
-                      background:
-                        "linear-gradient(135deg, #6633ff 0%, #5020dd 100%)",
-                      boxShadow: "0 4px 24px rgba(102,51,255,0.35)",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.boxShadow =
-                        "0 8px 32px rgba(102,51,255,0.5)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.boxShadow =
-                        "0 4px 24px rgba(102,51,255,0.35)";
+                      background: currentColor,
+                      boxShadow: `0 0 20px ${currentColor}60`,
                     }}
                   >
-                    Start Learning
+                    BEGIN LESSON
                   </button>
                 </div>
               </div>
@@ -591,23 +614,22 @@ export function LearningPathPage() {
 
           {/* Scroll Up Indicator */}
           <div
-            className="fixed bottom-[180px] left-[460px] w-10 h-10 rounded-full flex items-center justify-center cursor-pointer z-40 transition-all duration-200 hover:scale-110"
+            className="fixed bottom-10 right-10 w-12 h-12 rounded-full flex items-center justify-center cursor-pointer z-40 transition-all duration-200 hover:scale-110 hover:-translate-y-1"
             style={{
-              background:
-                "linear-gradient(145deg, rgba(30,30,30,0.95) 0%, rgba(20,20,20,0.95) 100%)",
-              boxShadow: "0 2px 12px rgba(0,0,0,0.3)",
-              border: "1px solid rgba(255,255,255,0.08)",
+              background: "rgba(20,20,20,0.8)",
+              backdropFilter: "blur(10px)",
+              boxShadow: "0 4px 20px rgba(0,0,0,0.4)",
+              border: "1px solid rgba(255,255,255,0.1)",
             }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           >
             <svg
-              width="16"
-              height="16"
+              width="20"
+              height="20"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="currentColor"
+              stroke="white"
               strokeWidth="2"
-              className="text-text-secondary"
             >
               <path d="M18 15l-6-6-6 6" />
             </svg>
