@@ -481,12 +481,26 @@ export function LearningPathPage() {
                   (currentView === "course" && selectedPhaseId === item.id) ||
                   (currentView === "phase" && selectedTopicId === item.id);
 
-                const handleItemClick = () => {
-                  if (currentView === "course" && isClickable) {
-                    handlePhaseClick(item.id);
-                  } else if (currentView === "phase" && !item.locked) {
-                    setSelectedTopicId(item.id);
+                const handleItemSingleClick = () => {
+                  if (!isClickable) return;
+                  if (isTransitioning) return;
+
+                  if (currentView === "course") {
+                    // Single click: only select/highlight the phase (no drill-down)
+                    setSelectedPhaseId(item.id);
+                    return;
                   }
+
+                  // Phase view: single click selects topic
+                  if (currentView === "phase") setSelectedTopicId(item.id);
+                };
+
+                const handleItemDoubleClick = () => {
+                  if (!isClickable) return;
+                  if (isTransitioning) return;
+
+                  // Double click: drill down into phase topics
+                  if (currentView === "course") handlePhaseClick(item.id);
                 };
 
                 return (
@@ -503,7 +517,8 @@ export function LearningPathPage() {
                         : "translateY(40px) scale(0.9)",
                       transitionTimingFunction: "cubic-bezier(0.34, 1.56, 0.64, 1)",
                     }}
-                    onClick={isClickable ? handleItemClick : undefined}
+                    onClick={handleItemSingleClick}
+                    onDoubleClick={handleItemDoubleClick}
                   >
                     <div className="relative">
                         {/* Connecting Line Dot */}
@@ -515,7 +530,6 @@ export function LearningPathPage() {
                         completed={item.completed}
                         selectionColor={item.color}
                         size={item.locked ? 110 : 140}
-                        onClick={handleItemClick}
                         icon={
                             (isSelected && !item.locked) ? (
                             <GemIcon color={item.color} size={48} />
