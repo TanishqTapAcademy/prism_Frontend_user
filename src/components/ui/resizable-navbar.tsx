@@ -99,8 +99,8 @@ export const NavBody = ({ children, className, visible }: NavBodyProps) => {
         damping: 50,
       }}
       className={cn(
-        "relative z-60 hidden w-full flex-row items-center justify-between bg-neutral-950/ px-4 py-3 lg:flex",
-        visible && "bg-neutral-950/85",
+        "relative z-60 hidden max-w-7xl mx-auto flex-row items-center justify-between bg-neutral-950/50 backdrop-blur-md px-6 py-3 lg:flex rounded-full border border-white/10",
+        visible && "bg-neutral-950/40",
         className,
       )}
     >
@@ -241,6 +241,56 @@ export const NavbarLogo = () => {
       />
       <span className="font-bold text-white text-2xl ">Prism</span>
     </a>
+  );
+};
+
+export const NavbarProfile = ({
+  className,
+  userName = "User",
+  avatarUrl,
+}: {
+  className?: string;
+  userName?: string;
+  avatarUrl?: string;
+}) => {
+  return (
+    <div className={cn("relative z-20 flex items-center", className)}>
+      <button
+        className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-200 group"
+      >
+        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#D97757] to-[#a85a3e] flex items-center justify-center overflow-hidden border border-white/20">
+          {avatarUrl ? (
+            <img src={avatarUrl} alt={userName} className="w-full h-full object-cover" />
+          ) : (
+            <svg
+              className="w-4 h-4 text-white"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+              />
+            </svg>
+          )}
+        </div>
+        <span className="text-sm text-white/80 group-hover:text-white hidden sm:block">
+          {userName}
+        </span>
+        <svg
+          className="w-4 h-4 text-white/60 group-hover:text-white/80 transition-colors"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth={2}
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+    </div>
   );
 };
 
