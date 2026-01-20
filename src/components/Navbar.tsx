@@ -1,7 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, Bell } from 'lucide-react'
 import { useState } from 'react'
-import PrismLogo from '../assets/prism-logo.svg'
 
 interface NavLink {
   label: string
@@ -9,30 +8,26 @@ interface NavLink {
 }
 
 const navLinks: NavLink[] = [
- 
+  { label: 'Dashboard', href: '/dashboard-home' },
+  { label: 'Courses', href: '/modules' },
+  { label: 'Community', href: '#' },
 ]
 
 export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const location = useLocation()
-  
-  // Hide login button on auth pages
-  const isAuthPage = location.pathname === '/login' || location.pathname === '/signup'
 
   return (
-    <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-2xl">
-      <div className="navbar-glass rounded-full px-5 py-2.5 flex items-center justify-between">
-        {/* Logo */}
-        <Link to="/" className="flex items-center gap-2.5 group">
-          <img
-            src={PrismLogo}
-            alt="Prism"
-            className="w-7 h-7 transition-transform duration-300 group-hover:scale-110"
-          />
-          <span className="font-semibold text-lg tracking-tight text-white">
-            PRISM
-          </span>
-        </Link>
+    <nav className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/50 backdrop-blur-xl">
+      <div className="mx-auto max-w-[1400px] px-6 h-16 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <Link to="/" className="flex items-center gap-2 group">
+             <div className="w-8 h-8 rounded-lg bg-linear-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold text-lg tracking-tighter">
+                S
+            </div>
+            <span className="text-base font-semibold tracking-tight text-white">SKILL DOJO</span>
+          </Link>
+        </div>
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-8">
@@ -40,26 +35,26 @@ export function Navbar() {
             <Link
               key={link.label}
               to={link.href}
-              className="text-sm font-medium text-[#71717a] hover:text-white transition-colors duration-200"
+              className={`text-sm font-medium transition-colors ${
+                location.pathname === link.href ? 'text-white/90 hover:text-white' : 'text-white/50 hover:text-white'
+              }`}
             >
               {link.label}
             </Link>
           ))}
         </div>
 
-        {/* CTA Button - Hidden on auth pages */}
-        {!isAuthPage && (
-          <div className="flex items-center gap-3">
-            <Link
-              to="/login"
-              className="hidden md:inline-flex px-5 py-2 rounded-full text-sm font-semibold bg-[#6633ff] text-white hover:bg-[#5525dd] transition-colors duration-200"
-            >
-              Login
-            </Link>
-
+        <div className="flex items-center gap-4">
+            <button className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/5 transition-colors text-white/60">
+                 <Bell className="w-5 h-5" strokeWidth={1.5} />
+            </button>
+            <div className="w-8 h-8 rounded-full bg-linear-to-br from-neutral-700 to-neutral-800 border border-white/10 flex items-center justify-center text-xs font-medium text-white">
+                AS
+            </div>
+            
             {/* Mobile Menu Toggle */}
-            <button
-              className="md:hidden p-2 text-zinc-400 hover:text-white transition-colors"
+             <button
+              className="md:hidden p-2 text-white/60 hover:text-white transition-colors"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label="Toggle menu"
             >
@@ -69,32 +64,23 @@ export function Navbar() {
                 <Menu className="w-5 h-5" />
               )}
             </button>
-          </div>
-        )}
+        </div>
       </div>
 
       {/* Mobile Menu */}
-      {isMobileMenuOpen && !isAuthPage && (
-        <div className="md:hidden mt-3 navbar-glass rounded-2xl p-4 animate-fade-in">
+      {isMobileMenuOpen && (
+        <div className="md:hidden border-t border-white/10 bg-black/95 backdrop-blur-xl p-4 animate-fade-in absolute w-full">
           <div className="flex flex-col gap-3">
             {navLinks.map((link) => (
               <Link
                 key={link.label}
                 to={link.href}
-                className="text-sm font-medium text-[#71717a] hover:text-white transition-colors py-2 px-3 rounded-lg hover:bg-white/5"
+                className="text-sm font-medium text-white/70 hover:text-white transition-colors py-2 px-3 rounded-lg hover:bg-white/5"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {link.label}
               </Link>
             ))}
-            <hr className="border-white/[0.08] my-2" />
-            <Link
-              to="/login"
-              className="px-5 py-2.5 rounded-full text-sm font-semibold text-center bg-[#6633ff] text-white hover:bg-[#5525dd] transition-colors"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Login
-            </Link>
           </div>
         </div>
       )}

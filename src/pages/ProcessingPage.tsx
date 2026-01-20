@@ -8,7 +8,7 @@ export function ProcessingPage() {
   useEffect(() => {
     // Navigate to dashboard after 3 seconds
     const timer = setTimeout(() => {
-      navigate('/learning-path')
+      navigate('/modules')
     }, 3000)
 
     return () => clearTimeout(timer)
