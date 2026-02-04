@@ -338,16 +338,16 @@ export function LearningPathPage() {
             }}
           >
             <div
-              className="relative overflow-hidden rounded-3xl p-px"
+              className="relative rounded-3xl"
               style={{
-                background: `linear-gradient(135deg, ${currentColor}80 0%, ${currentColor}20 50%, rgba(255,255,255,0.1) 100%)`,
-                boxShadow: `0 20px 50px -20px ${currentColor}40`
+                boxShadow: `0 20px 50px -20px ${currentColor}30`
               }}
             >
               <div
-                className="relative rounded-3xl p-8 h-full backdrop-blur-xl"
+                className="relative rounded-3xl p-8 h-full backdrop-blur-xl border transition-colors duration-500"
                 style={{
                   background: "linear-gradient(160deg, rgba(20,20,25,0.95) 0%, rgba(10,10,12,0.98) 100%)",
+                  borderColor: `${currentColor}50`
                 }}
               >
                 {/* Icon */}

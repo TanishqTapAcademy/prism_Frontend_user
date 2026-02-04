@@ -156,7 +156,6 @@ export function Platform3D({
               repeatCount="indefinite"
             />
           </linearGradient>
-
           {/* Counter-rotating gradient for inner ring */}
           <linearGradient
             id={`rotatingShineInner-${uniqueId}`}

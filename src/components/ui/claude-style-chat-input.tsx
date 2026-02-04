@@ -18,7 +18,7 @@ export const Icons = {
             <defs>
                 <ellipse id="petal-pair" cx="100" cy="100" rx="90" ry="22" />
             </defs>
-            <g fill="#D46B4F" fillRule="evenodd">
+            <g fill="#3B82F6" fillRule="evenodd"> {/* Blue Logo */}
                 <use href="#petal-pair" transform="rotate(0 100 100)" />
                 <use href="#petal-pair" transform="rotate(45 100 100)" />
                 <use href="#petal-pair" transform="rotate(90 100 100)" />
@@ -76,7 +76,7 @@ const FilePreviewCard: React.FC<FilePreviewCardProps> = ({ file, onRemove }) => 
     const isImage = file.type.startsWith("image/") && file.preview;
 
     return (
-        <div className={`relative group flex-shrink-0 w-24 h-24 rounded-xl overflow-hidden border border-bg-300 bg-bg-200 animate-fade-in transition-all hover:border-text-400`}>
+        <div className={`relative group shrink-0 w-24 h-24 rounded-xl overflow-hidden border border-bg-300 bg-bg-200 animate-fade-in transition-all hover:border-text-400`}>
             {isImage ? (
                 <div className="w-full h-full relative">
                     <img src={file.preview!} alt={file.file.name} className="w-full h-full object-cover" />
@@ -129,9 +129,9 @@ interface PastedContentCardProps {
 
 const PastedContentCard: React.FC<PastedContentCardProps> = ({ content, onRemove }) => {
     return (
-        <div className="relative group flex-shrink-0 w-28 h-28 rounded-2xl overflow-hidden border border-[#E5E5E5] dark:border-[#30302E] bg-white dark:bg-[#20201F] animate-fade-in p-3 flex flex-col justify-between shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+        <div className="relative group shrink-0 w-28 h-28 rounded-2xl overflow-hidden border border-[#E5E5E5] dark:border-[#30302E] bg-white dark:bg-[#20201F] animate-fade-in p-3 flex flex-col justify-between shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
             <div className="overflow-hidden w-full">
-                <p className="text-[10px] text-[#9CA3AF] leading-[1.4] font-mono break-words whitespace-pre-wrap line-clamp-4 select-none">
+                <p className="text-[10px] text-[#9CA3AF] leading-[1.4] font-mono wrap-break-word whitespace-pre-wrap line-clamp-4 select-none">
                     {content.content}
                 </p>
             </div>
@@ -166,7 +166,7 @@ interface ModelSelectorProps {
     onSelect: (modelId: string) => void;
 }
 
-const ModelSelector: React.FC<ModelSelectorProps> = ({ models, selectedModel, onSelect }) => {
+export const ModelSelector: React.FC<ModelSelectorProps> = ({ models, selectedModel, onSelect }) => {
     const [isOpen, setIsOpen] = useState(false);
     const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -186,7 +186,7 @@ const ModelSelector: React.FC<ModelSelectorProps> = ({ models, selectedModel, on
         <div className="relative" ref={dropdownRef}>
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                className={`inline-flex items-center justify-center relative shrink-0 transition font-base duration-300 ease-[cubic-bezier(0.165,0.85,0.45,1)] h-8 rounded-xl px-3 min-w-[4rem] active:scale-[0.98] whitespace-nowrap !text-xs pl-2.5 pr-2 gap-1 
+                className={`inline-flex items-center justify-center relative shrink-0 transition font-base duration-300 ease-[cubic-bezier(0.165,0.85,0.45,1)] h-8 rounded-xl px-3 min-w-16 active:scale-[0.98] whitespace-nowrap text-xs! pl-2.5 pr-2 gap-1 
                 ${isOpen
                         ? 'bg-bg-200 text-text-100 dark:bg-[#454540] dark:text-[#ECECEC]'
                         : 'text-text-300 hover:text-text-200 hover:bg-bg-200 dark:text-[#B4B4B4] dark:hover:text-[#ECECEC] dark:hover:bg-[#454540]'}`}
@@ -202,7 +202,7 @@ const ModelSelector: React.FC<ModelSelectorProps> = ({ models, selectedModel, on
             </button>
 
             {isOpen && (
-                <div className="absolute bottom-full right-0 mb-2 w-[260px] bg-white dark:bg-[#212121] border border-[#DDDDDD] dark:border-[#30302E] rounded-2xl shadow-2xl overflow-hidden z-50 flex flex-col p-1.5 animate-fade-in origin-bottom-right">
+                <div className="absolute bottom-full right-0 mb-2 w-[260px] bg-white dark:bg-[#212121] border border-[#DDDDDD] dark:border-[#30302E] rounded-lg shadow-2xl overflow-hidden z-50 flex flex-col p-1.5 animate-fade-in origin-bottom-right">
                     {models.map(model => (
                         <button
                             key={model.id}
@@ -218,7 +218,7 @@ const ModelSelector: React.FC<ModelSelectorProps> = ({ models, selectedModel, on
                                         {model.name}
                                     </span>
                                     {model.badge && (
-                                        <span className={`px-1.5 py-[1px] rounded-full text-[10px] font-medium border ${model.badge === 'Upgrade'
+                                        <span className={`px-1.5 py-px rounded-full text-[10px] font-medium border ${model.badge === 'Upgrade'
                                             ? 'border-blue-200 text-blue-600 bg-white dark:border-blue-500/30 dark:text-blue-400 dark:bg-blue-500/10'
                                             : 'border-bg-300 text-text-300'
                                             }`}>
@@ -379,13 +379,14 @@ export const ClaudeChatInput: React.FC<ClaudeChatInputProps> = ({ onSendMessage 
         >
             {/* Main Container - transparent for dark backgrounds */}
             <div className={`
-                !box-content flex flex-col mx-2 md:mx-0 items-stretch transition-all duration-200 relative z-10 rounded-2xl cursor-text border border-white/20
-                shadow-[0_0_15px_rgba(0,0,0,0.2)] hover:shadow-[0_0_20px_rgba(0,0,0,0.3)]
-                focus-within:shadow-[0_0_25px_rgba(0,0,0,0.4)]
-                bg-white/10 backdrop-blur-md font-sans antialiased
+                box-content! flex flex-col mx-2 md:mx-0 items-stretch transition-all duration-200 relative z-10 rounded-lg cursor-text
+                border border-white/10 hover:border-white/20 focus-within:border-white/30 ring-1 ring-white/5
+                shadow-[0_8px_24px_rgba(0,0,0,0.20)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.25)]
+                focus-within:shadow-[0_12px_36px_rgba(0,0,0,0.30)]
+                bg-white/5 backdrop-blur-md font-sans antialiased
             `}>
 
-                <div className="flex flex-col px-4 py-4 gap-2">
+                <div className="flex flex-col px-4 py-2 gap-1.5">
 
                     {/* 1. Artifacts (Files & Pastes) - Rendered ABOVE text input */}
                     {(files.length > 0 || pastedContent.length > 0) && (
@@ -417,10 +418,10 @@ export const ClaudeChatInput: React.FC<ClaudeChatInputProps> = ({ onSendMessage 
                                 onPaste={handlePaste}
                                 onKeyDown={handleKeyDown}
                                 placeholder=""
-                                className="w-full bg-transparent border-0 outline-none text-white text-[16px] placeholder:text-white/50 resize-none overflow-hidden py-2 leading-relaxed block font-normal antialiased"
+                                className="w-full bg-transparent border-0 outline-none text-white text-[15px] placeholder:text-white/50 resize-none overflow-hidden py-2 leading-relaxed block font-normal antialiased"
                                 rows={1}
                                 autoFocus
-                                style={{ minHeight: '44px', maxHeight: '150px' }}
+                                style={{ minHeight: '36px', maxHeight: '150px' }}
                             />
                             {/* Rotating Placeholder */}
                             {!message && (
@@ -432,7 +433,7 @@ export const ClaudeChatInput: React.FC<ClaudeChatInputProps> = ({ onSendMessage 
                                             animate={{ opacity: 0.5, y: 0 }}
                                             exit={{ opacity: 0, y: -10 }}
                                             transition={{ duration: 0.4, ease: "easeInOut" }}
-                                            className="text-white text-[16px] font-normal"
+                                            className="text-white text-[15px] font-normal"
                                         >
                                             {placeholderTexts[placeholderIndex]}
                                         </motion.span>
@@ -445,15 +446,15 @@ export const ClaudeChatInput: React.FC<ClaudeChatInputProps> = ({ onSendMessage 
                             onClick={handleSend}
                             disabled={!hasContent}
                             className={`
-                                inline-flex items-center justify-center shrink-0 transition-all duration-300 h-8 w-8 rounded-xl active:scale-95
+                                inline-flex items-center justify-center shrink-0 transition-all duration-300 h-7 w-7 rounded-lg active:scale-95
                                 ${hasContent
-                                    ? 'bg-[#D97757] text-white hover:bg-[#c5654a] shadow-md'
+                                    ? 'bg-primary text-white hover:bg-primary-dark shadow-md' // Blue Send Button
                                     : 'bg-white/10 text-white/40 cursor-default'}
                             `}
                             type="button"
                             aria-label="Send message"
                         >
-                            <Icons.ArrowUp className="w-4 h-4" />
+                            <Icons.ArrowUp className="w-3.5 h-3.5" />
                         </button>
                     </div>
                 </div>

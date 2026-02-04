@@ -77,7 +77,7 @@ export default function CosmicStreakCard({
         className="relative overflow-hidden rounded-2xl border border-white/10 p-6"
         style={{
           background:
-            "linear-gradient(180deg, rgba(20, 15, 25, 0.85) 0%, rgba(10, 8, 15, 0.95) 100%)",
+            "linear-gradient(180deg, rgba(15, 23, 42, 0.85) 0%, rgba(2, 6, 23, 0.95) 100%)", // Deep Navy
           backdropFilter: "blur(16px)",
           boxShadow:
             "0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.05)",
@@ -100,12 +100,12 @@ export default function CosmicStreakCard({
           />
         ))}
 
-        {/* Nebula glow effects */}
+        {/* Nebula glow effects - Blue/Cyan */}
         <div
           className="absolute -top-16 -right-16 w-40 h-40 rounded-full pointer-events-none"
           style={{
             background:
-              "radial-gradient(circle, rgba(217, 119, 87, 0.15) 0%, transparent 70%)",
+              "radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%)",
             animation: "cosmic-pulse 4s ease-in-out infinite",
           }}
         />
@@ -113,7 +113,7 @@ export default function CosmicStreakCard({
           className="absolute -bottom-12 -left-12 w-32 h-32 rounded-full pointer-events-none"
           style={{
             background:
-              "radial-gradient(circle, rgba(255, 180, 120, 0.08) 0%, transparent 70%)",
+              "radial-gradient(circle, rgba(6, 182, 212, 0.08) 0%, transparent 70%)",
           }}
         />
 
@@ -126,21 +126,21 @@ export default function CosmicStreakCard({
               className="relative w-12 h-12"
               style={{ animation: "cosmic-float 4s ease-in-out infinite" }}
             >
-              {/* Orbit ring */}
+              {/* Orbit ring - Orange Accent */}
               <div
-                className="absolute top-1/2 left-1/2 w-14 h-14 rounded-full border border-[#D97757]/20 pointer-events-none"
+                className="absolute top-1/2 left-1/2 w-14 h-14 rounded-full border border-[#F97316]/30 pointer-events-none"
                 style={{
                   animation: "orbit-ring 12s linear infinite",
                 }}
               />
-              {/* Planet core */}
+              {/* Planet core - Blue dominant with Orange hint */}
               <div
                 className="absolute inset-0 rounded-full"
                 style={{
                   background:
-                    "linear-gradient(135deg, #D97757 0%, #e8956a 50%, #ffb88c 100%)",
+                    "linear-gradient(135deg, #3B82F6 0%, #2563EB 50%, #1D4ED8 100%)",
                   boxShadow:
-                    "0 0 24px rgba(217, 119, 87, 0.4), inset -4px -4px 12px rgba(0,0,0,0.3)",
+                    "0 0 24px rgba(59, 130, 246, 0.4), inset -4px -4px 12px rgba(0,0,0,0.3)",
                 }}
               />
               {/* Planet shine */}
@@ -158,7 +158,7 @@ export default function CosmicStreakCard({
                 className="text-3xl font-bold tracking-tight"
                 style={{
                   background:
-                    "linear-gradient(90deg, #fff 0%, #D97757 100%)",
+                    "linear-gradient(90deg, #fff 0%, #3B82F6 100%)",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                   fontFamily: "'Inter', system-ui, sans-serif",
@@ -172,16 +172,16 @@ export default function CosmicStreakCard({
             </div>
           </div>
 
-          {/* Milestone badge */}
+          {/* Milestone badge - Blue/Navy style */}
           <div
             className="flex items-center gap-2 px-3 py-1.5 rounded-full border"
             style={{
-              background: "rgba(217, 119, 87, 0.1)",
-              borderColor: "rgba(217, 119, 87, 0.25)",
+              background: "rgba(59, 130, 246, 0.1)",
+              borderColor: "rgba(59, 130, 246, 0.25)",
             }}
           >
             <svg
-              className="w-4 h-4 text-[#D97757]"
+              className="w-4 h-4 text-[#F97316]" // Orange accent icon
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -193,7 +193,7 @@ export default function CosmicStreakCard({
             </svg>
             <span
               className="text-xs font-medium"
-              style={{ color: "rgba(217, 119, 87, 0.9)" }}
+              style={{ color: "rgba(255, 255, 255, 0.9)" }}
             >
               {nextMilestone} next
             </span>
@@ -209,15 +209,15 @@ export default function CosmicStreakCard({
                 className="relative w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300"
                 style={{
                   background: item.completed
-                    ? "linear-gradient(135deg, rgba(217, 119, 87, 0.25) 0%, rgba(217, 119, 87, 0.1) 100%)"
+                    ? "linear-gradient(135deg, rgba(59, 130, 246, 0.25) 0%, rgba(59, 130, 246, 0.1) 100%)" // Blue
                     : "rgba(255, 255, 255, 0.03)",
                   border: item.completed
-                    ? "1px solid rgba(217, 119, 87, 0.4)"
+                    ? "1px solid rgba(59, 130, 246, 0.4)"
                     : item.today
-                    ? "1px dashed rgba(217, 119, 87, 0.35)"
+                    ? "1px dashed rgba(59, 130, 246, 0.35)"
                     : "1px solid rgba(255, 255, 255, 0.06)",
                   boxShadow: item.completed
-                    ? "0 0 16px rgba(217, 119, 87, 0.15), inset 0 1px 0 rgba(255,255,255,0.08)"
+                    ? "0 0 16px rgba(59, 130, 246, 0.15), inset 0 1px 0 rgba(255,255,255,0.08)"
                     : "none",
                 }}
               >
@@ -233,7 +233,7 @@ export default function CosmicStreakCard({
                   >
                     <path
                       d="M5 13l4 4L19 7"
-                      stroke="#D97757"
+                      stroke="#3B82F6" // Blue check
                       strokeWidth="2.5"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -247,7 +247,7 @@ export default function CosmicStreakCard({
                 ) : item.today ? (
                   <div
                     className="w-2 h-2 rounded-full animate-pulse"
-                    style={{ background: "rgba(217, 119, 87, 0.6)" }}
+                    style={{ background: "#F97316" }} // Orange for today indicator
                   />
                 ) : (
                   <div
@@ -261,9 +261,9 @@ export default function CosmicStreakCard({
                 className="text-[10px] font-medium tracking-wider"
                 style={{
                   color: item.completed
-                    ? "rgba(217, 119, 87, 0.8)"
+                    ? "rgba(59, 130, 246, 0.8)"
                     : item.today
-                    ? "rgba(217, 119, 87, 0.6)"
+                    ? "rgba(249, 115, 22, 0.8)"
                     : "rgba(255, 255, 255, 0.25)",
                 }}
               >
@@ -284,8 +284,8 @@ export default function CosmicStreakCard({
               style={{
                 width: `${progressPercent}%`,
                 background:
-                  "linear-gradient(90deg, #D97757 0%, #e8956a 50%, #ffb88c 100%)",
-                boxShadow: "0 0 12px rgba(217, 119, 87, 0.4)",
+                  "linear-gradient(90deg, #F97316 0%, #FB923C 100%)", // Orange progress (allowed by prompt)
+                boxShadow: "0 0 12px rgba(249, 115, 22, 0.4)",
               }}
             />
           </div>

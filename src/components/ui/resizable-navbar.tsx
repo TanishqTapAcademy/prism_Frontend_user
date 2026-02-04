@@ -9,6 +9,7 @@ import {
 } from "motion/react";
 
 import React, { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import LOGO from "../../assets/logo_dark.svg"
 
 
@@ -99,7 +100,7 @@ export const NavBody = ({ children, className, visible }: NavBodyProps) => {
         damping: 50,
       }}
       className={cn(
-        "relative z-60 hidden max-w-7xl mx-auto flex-row items-center justify-between bg-neutral-950/50 backdrop-blur-md px-6 py-3 lg:flex rounded-full border border-white/10",
+        "relative z-60 mx-auto hidden max-w-7xl flex-row items-center justify-between rounded-full border border-white/10 bg-neutral-950/50 px-6 py-2 backdrop-blur-md lg:flex",
         visible && "bg-neutral-950/40",
         className,
       )}
@@ -121,21 +122,38 @@ export const NavItems = ({ items, className, onItemClick }: NavItemsProps) => {
       )}
     >
       {items.map((item, idx) => (
-        <a
-          onMouseEnter={() => setHovered(idx)}
-          onClick={onItemClick}
-          className="relative px-4 py-2 text-white/80 hover:text-white"
-          key={`link-${idx}`}
-          href={item.link}
-        >
-          {hovered === idx && (
-            <motion.div
-              layoutId="hovered"
-              className="absolute inset-0 h-full w-full rounded-full bg-white/10"
-            />
-          )}
-          <span className="relative z-20">{item.name}</span>
-        </a>
+        (() => {
+          const isExternal =
+            item.link.startsWith("http") || item.link.startsWith("#");
+
+          const content = (
+            <>
+              {hovered === idx && (
+                <motion.div
+                  layoutId="hovered"
+                  className="absolute inset-0 h-full w-full rounded-full bg-white/10"
+                />
+              )}
+              <span className="relative z-20">{item.name}</span>
+            </>
+          );
+
+          const commonProps = {
+            onMouseEnter: () => setHovered(idx),
+            onClick: onItemClick,
+            className: "relative px-4 py-2 text-white/80 hover:text-white",
+          };
+
+          return isExternal ? (
+            <a key={`link-${idx}`} href={item.link} {...commonProps}>
+              {content}
+            </a>
+          ) : (
+            <Link key={`link-${idx}`} to={item.link} {...commonProps}>
+              {content}
+            </Link>
+          );
+        })()
       ))}
     </motion.div>
   );
@@ -161,7 +179,7 @@ export const MobileNav = ({ children, className, visible }: MobileNavProps) => {
         damping: 50,
       }}
       className={cn(
-        "relative z-50 mx-auto flex w-full flex-col items-center justify-between bg-neutral-950/70 px-4 py-3 lg:hidden",
+        "relative z-50 mx-auto flex w-full flex-col items-center justify-between bg-neutral-950/70 px-4 py-2 lg:hidden",
         visible && "bg-neutral-950/85",
         className,
       )}
@@ -201,7 +219,7 @@ export const MobileNavMenu = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           className={cn(
-            "absolute inset-x-0 top-16 z-50 flex w-full flex-col items-start justify-start gap-4 rounded-lg bg-neutral-950 px-4 py-8 text-white shadow-[0_0_24px_rgba(34,42,53,0.06),0_1px_1px_rgba(0,0,0,0.05),0_0_0_1px_rgba(34,42,53,0.04),0_0_4px_rgba(34,42,53,0.08),0_16px_68px_rgba(47,48,55,0.05),0_1px_0_rgba(255,255,255,0.1)_inset]",
+            "absolute inset-x-0 top-14 z-50 flex w-full flex-col items-start justify-start gap-4 rounded-lg bg-neutral-950 px-4 py-8 text-white shadow-[0_0_24px_rgba(34,42,53,0.06),0_1px_1px_rgba(0,0,0,0.05),0_0_0_1px_rgba(34,42,53,0.04),0_0_4px_rgba(34,42,53,0.08),0_16px_68px_rgba(47,48,55,0.05),0_1px_0_rgba(255,255,255,0.1)_inset]",
             className,
           )}
         >
@@ -228,19 +246,23 @@ export const MobileNavToggle = ({
 
 export const NavbarLogo = () => {
   return (
-    <a
-      href="#"
-      className="relative z-20 mr-4 flex items-center space-x-2 px-2 py-1 text-sm font-normal text-white"
+    <Link
+      to="/"
+      className="relative z-20 mr-4 flex items-center gap-2 px-2 py-1 text-white"
     >
       <img
         src={LOGO}
         alt="logo"
-        width={30}
-        height={30}
+        width={24}
+        height={24}
         className="invert"
       />
-      <span className="font-bold text-white text-2xl ">Prism</span>
-    </a>
+      <span
+        className="font-heading text-white text-lg font-semibold tracking-wide uppercase sm:text-xl"
+      >
+        Prism
+      </span>
+    </Link>
   );
 };
 
@@ -258,7 +280,7 @@ export const NavbarProfile = ({
       <button
         className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-200 group"
       >
-        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#D97757] to-[#a85a3e] flex items-center justify-center overflow-hidden border border-white/20">
+        <div className="w-8 h-8 rounded-full bg-linear-to-br from-[#D97757] to-[#a85a3e] flex items-center justify-center overflow-hidden border border-white/20">
           {avatarUrl ? (
             <img src={avatarUrl} alt={userName} className="w-full h-full object-cover" />
           ) : (

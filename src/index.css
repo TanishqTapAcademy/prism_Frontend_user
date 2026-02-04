@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -5,69 +6,94 @@
 
 @theme {
   /* ========================================
-     PROFESSIONAL COLOR SYSTEM (User Defined)
+     PROFESSIONAL COLOR SYSTEM (Blue · Orange · Navy)
      ======================================== */
 
-  /* Major Colors (Warm / Energy) */
-  --color-major-red: #FF1919;
-  --color-major-orange: #FF8800;
-  --color-major-yellow: #FFEA00;
+  /* Core Palette */
+  --color-cosmic-blue: #3B82F6;
+  /* Primary Dominant */
+  --color-cosmic-orange: #F97316;
+  /* Accent / Emphasis */
+  --color-cosmic-navy: #020617;
+  /* Background Anchor */
+  --color-cosmic-surface: #1E293B;
+  /* Surface / Cards */
+  --color-cosmic-text: #F8FAFC;
+  /* Primary Text */
+  --color-cosmic-muted: #94A3B8;
+  /* Secondary Text */
+
+  /* Major Colors (Remapped for Blue Dominance) */
+  --color-major-red: #EF4444;
+  --color-major-orange: var(--color-cosmic-orange);
+  --color-major-yellow: #EAB308;
 
   /* Minor Colors (Cool / Tech) */
-  --color-minor-purple: #6633FF;
-  --color-minor-cyan: #00D5FF;
-  --color-minor-green: #19FF94;
+  --color-minor-purple: var(--color-cosmic-blue);
+  /* Remap purple to blue for consistency */
+  --color-minor-cyan: #06B6D4;
+  --color-minor-green: #10B981;
 
-  /* Primary Brand Color - mapped to Minor Purple as base */
-  --color-primary: var(--color-minor-purple);
-  --color-primary-light: #8055ff;
-  --color-primary-dark: #5020dd;
+  /* Primary Brand Color */
+  --color-primary: var(--color-cosmic-blue);
+  --color-primary-light: #60A5FA;
+  --color-primary-dark: #2563EB;
 
-  /* Secondary Accent - mapped to Minor Cyan */
-  --color-accent: var(--color-minor-cyan);
-  --color-accent-light: #22d3ee;
+  /* Secondary Accent */
+  --color-accent: var(--color-cosmic-orange);
+  --color-accent-light: #FB923C;
 
-  /* Background Layers (darkest to lightest) */
-  --color-bg-base: #030303;
-  --color-bg-surface: #0a0a0a;
-  --color-bg-elevated: #111111;
-  --color-bg-card: #141414;
+  /* Background Layers */
+  --color-bg-base: var(--color-cosmic-navy);
+  --color-bg-surface: #0F172A;
+  --color-bg-elevated: var(--color-cosmic-surface);
+  --color-bg-card: rgba(30, 41, 59, 0.5);
+  /* Glassy Navy */
 
   /* Text Colors */
-  --color-text-primary: #ffffff;
-  --color-text-secondary: #a1a1aa;
-  --color-text-muted: #71717a;
+  --color-text-primary: var(--color-cosmic-text);
+  --color-text-secondary: var(--color-cosmic-muted);
+  --color-text-muted: #64748B;
 
   /* Border Colors */
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-light: rgba(255, 255, 255, 0.12);
+  --color-border: rgba(59, 130, 246, 0.15);
+  /* Blue-tinted border */
+  --color-border-light: rgba(59, 130, 246, 0.25);
 
-  /* Brand gradient (Rainbow) */
-  --background-image-brand-spectrum: linear-gradient(
-    90deg,
-    var(--color-minor-purple),
-    var(--color-minor-cyan),
-    var(--color-minor-green),
-    var(--color-major-yellow),
-    var(--color-major-orange),
-    var(--color-major-red)
-  );
+  /* Brand gradient (Blue Dominant) */
+  --background-image-brand-spectrum: linear-gradient(90deg,
+      var(--color-primary-dark),
+      var(--color-primary),
+      var(--color-minor-cyan));
 
-  /* Rainbow Dome Gradient */
-  --background-image-rainbow-dome: radial-gradient(
-    circle at 50% 0%,
-    rgba(255, 25, 25, 0.15),    /* Red */
-    rgba(255, 136, 0, 0.1),     /* Orange */
-    rgba(255, 234, 0, 0.05),    /* Yellow */
-    rgba(25, 255, 148, 0.05),   /* Green */
-    rgba(0, 213, 255, 0.05),    /* Cyan */
-    rgba(102, 51, 255, 0.05),   /* Purple */
-    transparent 70%
-  );
+  /* Rainbow Dome Gradient (Blue/Navy Shift) */
+  --background-image-rainbow-dome: radial-gradient(circle at 50% 0%,
+      rgba(59, 130, 246, 0.15),
+      /* Blue */
+      rgba(6, 182, 212, 0.1),
+      /* Cyan */
+      rgba(37, 99, 235, 0.05),
+      /* Darker Blue */
+      transparent 70%);
 
   /* Animations */
   --animate-fade-in: fade-in 0.5s ease-out forwards;
   --animate-fade-in-up: fade-in-up 0.6s ease-out forwards;
+}
+
+/* ----------------------------------------
+   json-render demo tokens
+   These enable classes like bg-background, text-muted-foreground, border-border, bg-card, bg-muted, etc.
+   We map them onto prismClient's existing "cosmic" theme variables.
+   ---------------------------------------- */
+@theme inline {
+  --color-background: var(--color-bg-base);
+  --color-foreground: var(--color-text-primary);
+  --color-border: var(--color-border);
+  --color-card: var(--color-bg-elevated);
+  --color-card-foreground: var(--color-text-primary);
+  --color-muted: color-mix(in oklab, var(--color-bg-elevated) 70%, black 30%);
+  --color-muted-foreground: var(--color-text-secondary);
 }
 
 /* ========================================
@@ -75,8 +101,13 @@
    ======================================== */
 
 @keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes fade-in-up {
@@ -84,6 +115,7 @@
     opacity: 0;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -91,13 +123,23 @@
 }
 
 @keyframes shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
 }
 
 @keyframes progress {
-  0% { width: 0%; }
-  100% { width: 100%; }
+  0% {
+    width: 0%;
+  }
+
+  100% {
+    width: 100%;
+  }
 }
 
 .animate-shimmer {
@@ -109,32 +151,67 @@
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 @keyframes float-gentle {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(-6px); }
+
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(-6px);
+  }
 }
 
 @keyframes pulse-ring {
-  0%, 100% { opacity: 0.8; }
-  50% { opacity: 1; }
+
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 
 @keyframes progress-bar {
-  0% { width: 0%; }
-  100% { width: 72%; }
+  0% {
+    width: 0%;
+  }
+
+  100% {
+    width: 72%;
+  }
 }
 
 @keyframes trace-path {
-  to { stroke-dashoffset: 0; }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 @keyframes pulse-soft {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.7; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
 }
 
 /* ========================================
@@ -142,7 +219,8 @@
    ======================================== */
 
 :root {
-  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Global default typeface */
+  font-family: "Work Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   line-height: 1.5;
   font-weight: 400;
   color-scheme: dark;
@@ -202,11 +280,18 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background-image: url('./assets/bg_without.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+  background-color: #30302E;
+}
+
+/* Headings: Archivo */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Archivo", "Work Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.01em;
 }
 
 /* Floating Astronaut */
@@ -223,15 +308,20 @@ body {
 }
 
 @keyframes astronaut-float {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0) rotate(0deg);
   }
+
   25% {
     transform: translateY(-15px) rotate(2deg);
   }
+
   50% {
     transform: translateY(-8px) rotate(-1deg);
   }
+
   75% {
     transform: translateY(-20px) rotate(1deg);
   }
@@ -242,7 +332,13 @@ body {
    ======================================== */
 
 .font-serif {
-  font-family: "Instrument Serif", Georgia, serif;
+  /* Legacy class used across the app; remapped to heading font */
+  font-family: var(--font-heading, "Archivo", "Work Sans", system-ui, sans-serif);
+}
+
+/* Explicit utility for brand/headings where we don't want to use the legacy name */
+.font-heading {
+  font-family: var(--font-heading, "Archivo", "Work Sans", system-ui, sans-serif);
 }
 
 /* Brand gradient text - use sparingly (hero only) */
@@ -265,11 +361,165 @@ body {
 
 /* Subtle ambient glow - single color, professional */
 .ambient-glow {
-  background: radial-gradient(
-    ellipse 80% 50% at 50% 0%,
-    rgba(102, 51, 255, 0.12),
-    transparent 60%
-  );
+  background: radial-gradient(ellipse 80% 50% at 50% 0%,
+      rgba(102, 51, 255, 0.12),
+      transparent 60%);
+}
+
+/* Subtle "architectural/tech" grid overlay (like your screenshot) */
+.prism-tech-lines {
+  /* Quick tuning knobs */
+  --prism-grid-strong: rgba(255, 255, 255, 0.18);
+  --prism-grid-soft: rgba(255, 255, 255, 0.07);
+  --prism-grid-wash: rgba(255, 255, 255, 0.035);
+
+  background-image:
+    /* big grid */
+    linear-gradient(to right, var(--prism-grid-strong) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--prism-grid-strong) 1px, transparent 1px),
+    /* micro grid (much fainter) */
+    linear-gradient(to right, var(--prism-grid-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--prism-grid-soft) 1px, transparent 1px),
+    /* gentle wash */
+    radial-gradient(1200px 700px at 50% 35%, var(--prism-grid-wash), transparent 70%);
+  background-size:
+    420px 420px,
+    420px 420px,
+    84px 84px,
+    84px 84px,
+    auto;
+  background-position:
+    center,
+    center,
+    center,
+    center,
+    center;
+  opacity: 0.34;
+  mix-blend-mode: normal;
+  transform: translateZ(0);
+  -webkit-mask-image: radial-gradient(1400px 900px at 50% 45%, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0) 85%);
+  mask-image: radial-gradient(1400px 900px at 50% 45%, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0) 85%);
+}
+
+/* ========================================
+   LIQUID CHROME: GLASS / METAL FINISH OVERLAY
+   (Used by `LiquidChromeBackground`)
+   ======================================== */
+
+.prism-glass-overlay {
+  z-index: 1;
+}
+
+.prism-glass-tint {
+  background: rgba(48, 48, 46, 0.32);
+  backdrop-filter: blur(10px) saturate(1.25) contrast(1.08);
+  -webkit-backdrop-filter: blur(10px) saturate(1.25) contrast(1.08);
+}
+
+.prism-glass-specular {
+  background:
+    radial-gradient(1200px 700px at 30% 18%, rgba(255, 255, 255, 0.14), transparent 60%),
+    radial-gradient(900px 520px at 74% 78%, rgba(80, 150, 255, 0.14), transparent 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.16));
+  mix-blend-mode: screen;
+  opacity: 0.55;
+}
+
+.prism-glass-grain {
+  background:
+    repeating-linear-gradient(0deg,
+      rgba(255, 255, 255, 0.022) 0 1px,
+      rgba(0, 0, 0, 0) 1px 3px),
+    repeating-linear-gradient(90deg,
+      rgba(0, 0, 0, 0.03) 0 1px,
+      rgba(0, 0, 0, 0) 1px 4px);
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  filter: contrast(140%) brightness(112%);
+  transform: translateZ(0);
+  animation: prism-grain 7.5s steps(12) infinite;
+}
+
+.prism-glass-sheen {
+  background: linear-gradient(115deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.18) 48%,
+      rgba(180, 220, 255, 0.16) 52%,
+      transparent 60%);
+  background-size: 240% 240%;
+  background-position: -120% 0%;
+  mix-blend-mode: screen;
+  opacity: 0.20;
+  transform: translateZ(0);
+  animation: prism-sheen 6.5s var(--ease-silk, ease-in-out) infinite;
+}
+
+@keyframes prism-grain {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  10% {
+    transform: translate3d(-1%, 1%, 0);
+  }
+
+  20% {
+    transform: translate3d(-2%, -1%, 0);
+  }
+
+  30% {
+    transform: translate3d(1%, 2%, 0);
+  }
+
+  40% {
+    transform: translate3d(2%, 0%, 0);
+  }
+
+  50% {
+    transform: translate3d(1%, -2%, 0);
+  }
+
+  60% {
+    transform: translate3d(-1%, 0%, 0);
+  }
+
+  70% {
+    transform: translate3d(-2%, 2%, 0);
+  }
+
+  80% {
+    transform: translate3d(2%, -1%, 0);
+  }
+
+  90% {
+    transform: translate3d(1%, 1%, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes prism-sheen {
+  0% {
+    background-position: -120% 0%;
+  }
+
+  55% {
+    background-position: 120% 100%;
+  }
+
+  100% {
+    background-position: 120% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .prism-glass-grain,
+  .prism-glass-sheen {
+    animation: none !important;
+  }
 }
 
 /* ========================================
@@ -343,16 +593,28 @@ body {
   animation-fill-mode: forwards;
 }
 
-.delay-100 { animation-delay: 0.1s; opacity: 0; }
-.delay-200 { animation-delay: 0.2s; opacity: 0; }
-.delay-300 { animation-delay: 0.3s; opacity: 0; }
+.delay-100 {
+  animation-delay: 0.1s;
+  opacity: 0;
+}
+
+.delay-200 {
+  animation-delay: 0.2s;
+  opacity: 0;
+}
+
+.delay-300 {
+  animation-delay: 0.3s;
+  opacity: 0;
+}
 
 /* ========================================
    INTERACTIVE STATES
    ======================================== */
 
 ::selection {
-  background-color: var(--color-major-orange);
+  background-color: var(--color-primary);
+  /* Blue selection */
   color: white;
 }
 
@@ -401,6 +663,19 @@ a:focus-visible {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #3a3a3a;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
 }
 
 @theme inline {
@@ -454,23 +729,26 @@ a:focus-visible {
   --color-text-500: var(--text-500);
   --color-accent-hover: var(--accent-hover);
   --font-serif: "Source Serif 4", Georgia, serif;
-  --font-sans: "Inter", "Onest", system-ui, sans-serif;
+  --font-sans: "Work Sans", system-ui, sans-serif;
+  --font-heading: "Archivo", "Work Sans", system-ui, sans-serif;
   --shadow-input: 0 1px 2px -1px rgba(0, 0, 0, 0.08), 0 2px 8px -2px rgba(0, 0, 0, 0.04);
   --shadow-input-hover: 0 1px 2px -1px rgba(0, 0, 0, 0.08), 0 4px 12px -2px rgba(0, 0, 0, 0.08);
   --shadow-input-focus: 0 0 0 2px rgba(217, 119, 87, 0.1), 0 4px 12px -2px rgba(0, 0, 0, 0.08);
   --ease-silk: var(----ease-silk);
   --radius: var(----radius);
   --color-color-destructive: var(----color-destructive);
+
   @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.98);
-    filter: blur(4px);
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+      filter: blur(4px);
     }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
+
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
     }
   }
 }
@@ -524,7 +802,36 @@ a:focus-visible {
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  @keyframes rainbow-wave {
+    0% {
+      background-position: 0% 50%;
+    }
+
+    100% {
+      background-position: 200% 50%;
+    }
+  }
+
+  .animate-rainbow-wave {
+    background: linear-gradient(90deg,
+        #FF1919,
+        #FF8800,
+        #FFEA00,
+        #19FF94,
+        #00D5FF,
+        #6633FF,
+        #FF1919);
+    background-size: 200% auto;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    animation: rainbow-wave 2s linear infinite;
   }
 }

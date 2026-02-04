@@ -49,7 +49,8 @@ export function Sparkles({
   }, []);
 
   const id = useId();
-  const defaultOptions = {
+  // tsParticles has a very deep options type; keep this permissive to avoid noisy typing issues.
+  const defaultOptions: any = {
     background: {
       color: {
         value: background,

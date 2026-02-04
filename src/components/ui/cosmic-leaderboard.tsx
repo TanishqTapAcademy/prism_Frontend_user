@@ -1,6 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Badges from "../../assets/badge.png"
 
 interface User {
   rank: number;
@@ -29,21 +28,7 @@ export default function CosmicLeaderboard({
   ],
   title = "Cosmic League",
 }: CosmicLeaderboardProps) {
-  const [stars, setStars] = useState<
-    { id: number; left: number; top: number; size: number; delay: number }[]
-  >([]);
   const [isExpanded, setIsExpanded] = useState(true);
-
-  useEffect(() => {
-    const newStars = Array.from({ length: 20 }, (_, i) => ({
-      id: i,
-      left: Math.random() * 100,
-      top: Math.random() * 100,
-      size: Math.random() * 1.5 + 0.5,
-      delay: Math.random() * 3,
-    }));
-    setStars(newStars);
-  }, []);
 
   const formatXP = (xp: number) => {
     if (xp >= 1000) {
@@ -63,10 +48,6 @@ export default function CosmicLeaderboard({
     <div className="relative w-full max-w-md">
       {/* Keyframes */}
       <style>{`
-        @keyframes leaderboard-twinkle {
-          0%, 100% { opacity: 0.2; transform: scale(1); }
-          50% { opacity: 0.8; transform: scale(1.3); }
-        }
         @keyframes leaderboard-float {
           0%, 100% { transform: translateY(0px); }
           50% { transform: translateY(-3px); }
@@ -76,53 +57,18 @@ export default function CosmicLeaderboard({
           50% { transform: scale(1.08); }
         }
         .leaderboard-header:hover {
-          background: rgba(217, 119, 87, 0.08) !important;
+          background: rgba(59, 130, 246, 0.08) !important;
         }
       `}</style>
 
       <div
         className="relative overflow-hidden rounded-2xl border border-white/10 p-6"
         style={{
-          background:
-            "linear-gradient(180deg, rgba(20, 15, 25, 0.85) 0%, rgba(10, 8, 15, 0.95) 100%)",
+          background: "rgba(15, 23, 42, 0.6)", // Simple translucent navy
           backdropFilter: "blur(16px)",
-          boxShadow:
-            "0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.05)",
+          boxShadow: "0 8px 32px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255,255,255,0.05)",
         }}
       >
-        {/* Stars background */}
-        {stars.map((star) => (
-          <div
-            key={star.id}
-            className="absolute rounded-full pointer-events-none"
-            style={{
-              left: `${star.left}%`,
-              top: `${star.top}%`,
-              width: `${star.size}px`,
-              height: `${star.size}px`,
-              background: "#fff",
-              animation: `leaderboard-twinkle 2.5s ease-in-out infinite`,
-              animationDelay: `${star.delay}s`,
-            }}
-          />
-        ))}
-
-        {/* Nebula glow */}
-        <div
-          className="absolute -top-16 -right-16 w-40 h-40 rounded-full pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(217, 119, 87, 0.15) 0%, transparent 70%)",
-          }}
-        />
-        <div
-          className="absolute -bottom-12 -left-12 w-32 h-32 rounded-full pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(255, 180, 120, 0.08) 0%, transparent 70%)",
-          }}
-        />
-
         {/* Header */}
         <button
           className="leaderboard-header relative z-10 w-full flex items-center justify-between mb-4 bg-transparent border-none cursor-pointer transition-colors duration-200 rounded-xl p-2 -m-2"
@@ -134,13 +80,13 @@ export default function CosmicLeaderboard({
               animate={{ y: [0, -3, 0] }}
               transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
             >
-              <img src={Badges} alt="Leaderboard" className="w-7 h-8" />
+              <span className="text-2xl">🥇</span>
             </motion.span>
             <div className="text-left">
               <div
                 className="text-m font-bold tracking-wide"
                 style={{
-                  background: "linear-gradient(90deg, #fff 0%, #D97757 100%)",
+                  background: "linear-gradient(90deg, #facc15 0%, #eab308 100%)", // Gold gradient
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                 }}
@@ -157,7 +103,7 @@ export default function CosmicLeaderboard({
             height="18"
             viewBox="0 0 24 24"
             fill="none"
-            style={{ color: "#D97757" }}
+            style={{ color: "#eab308" }} // Gold icon
           >
             <path
               d="M6 9l6 6 6-6"
@@ -182,7 +128,7 @@ export default function CosmicLeaderboard({
               }}
               className="relative z-10 overflow-hidden"
               style={{
-                borderTop: "1px solid rgba(217, 119, 87, 0.15)",
+                borderTop: "1px solid rgba(234, 179, 8, 0.15)", // Gold separator
               }}
             >
               <motion.div
@@ -207,12 +153,12 @@ export default function CosmicLeaderboard({
                       className="user-row-hover flex items-center p-2.5 rounded-xl cursor-pointer transition-all duration-200"
                       style={{
                         marginBottom: index < users.length - 1 ? "2px" : 0,
-                        background: user.isYou ? "rgba(217, 119, 87, 0.12)" : "transparent",
+                        background: user.isYou ? "rgba(59, 130, 246, 0.12)" : "transparent", // Blue tint for YOU
                         border: user.isYou
-                          ? "1px solid rgba(217, 119, 87, 0.3)"
+                          ? "1px solid rgba(59, 130, 246, 0.3)" // Blue border for YOU
                           : "1px solid transparent",
                       }}
-                      whileHover={{ x: 3, backgroundColor: "rgba(217, 119, 87, 0.08)" }}
+                      whileHover={{ x: 3, backgroundColor: "rgba(59, 130, 246, 0.08)" }}
                     >
                       {/* Rank */}
                       <div className="w-8 text-center mr-2.5">
@@ -239,8 +185,8 @@ export default function CosmicLeaderboard({
                         className="w-9 h-9 rounded-xl flex items-center justify-center text-lg mr-2.5"
                         style={{
                           background:
-                            "linear-gradient(135deg, rgba(217, 119, 87, 0.2) 0%, rgba(217, 119, 87, 0.08) 100%)",
-                          border: "1px solid rgba(217, 119, 87, 0.25)",
+                            "linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0.08) 100%)",
+                          border: "1px solid rgba(59, 130, 246, 0.25)",
                         }}
                       >
                         {user.avatar}
@@ -251,7 +197,7 @@ export default function CosmicLeaderboard({
                         <div
                           className="text-[13px] font-medium flex items-center gap-2 truncate"
                           style={{
-                            color: user.isYou ? "#D97757" : "rgba(255,255,255,0.85)",
+                            color: user.isYou ? "#60A5FA" : "rgba(255,255,255,0.85)", // Light Blue for YOU name
                           }}
                         >
                           <span className="truncate">{user.name}</span>
@@ -260,7 +206,7 @@ export default function CosmicLeaderboard({
                               className="text-[9px] px-1.5 py-0.5 rounded-md text-white font-medium shrink-0"
                               style={{
                                 background:
-                                  "linear-gradient(135deg, #D97757 0%, #e8956a 100%)",
+                                  "linear-gradient(135deg, #3B82F6 0%, #2563EB 100%)", // Blue badge
                               }}
                             >
                               YOU
@@ -275,7 +221,7 @@ export default function CosmicLeaderboard({
                           className="text-[13px] font-bold"
                           style={{
                             background:
-                              "linear-gradient(135deg, #D97757 0%, #ffb88c 100%)",
+                              "linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%)", // Blue gradient
                             WebkitBackgroundClip: "text",
                             WebkitTextFillColor: "transparent",
                           }}
